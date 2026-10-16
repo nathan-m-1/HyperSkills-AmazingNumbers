@@ -2,13 +2,15 @@ package numbers.model;
 
 public class AmazingNumbersGame {
 
-    boolean isEven(int number) {
+    public boolean isEven(int number) {
         return number % 2 == 0;
     }
 
-    GameResult verifyBuzzNumber(int number) {
-        if (number % 7 == 0) {}
+    public boolean isDivisibleBySeven(int number) {
+        return number % 7 == 0;
+    }
 
-        return new GameResult(false, false);
+    public boolean endsWithSeven(int number) {
+        return number % 10 == 7;
     }
 }
