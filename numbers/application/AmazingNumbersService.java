@@ -10,11 +10,11 @@ public class AmazingNumbersService {
         this.game = game;
     }
 
-    boolean isDivisibleBySeven(int number){
+    public boolean isDivisibleBySeven(int number){
         return game.isDivisibleBySeven(number);
     }
 
-    boolean endsWithSeven(int number){
-        return  game.endsWithSeven(number);
+    public boolean endsWithSeven(int number){
+        return game.endsWithSeven(number);
     }
 }
