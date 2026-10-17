@@ -10,6 +10,10 @@ public class AmazingNumbersService {
         this.game = game;
     }
 
+    public boolean isEven(int number){
+        return game.isEven(number);
+    }
+
     public boolean isDivisibleBySeven(int number){
         return game.isDivisibleBySeven(number);
     }
