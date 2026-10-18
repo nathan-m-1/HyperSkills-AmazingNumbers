@@ -30,6 +30,21 @@ public class AmazingNumbersController {
             return Result.ok(result);
         } catch(AmazingNumbersException e){
             return Result.fail(ErrorCode.GENERAL_ERROR, e.getMessage());
+        } catch (Exception e){
+            System.out.println("An unexpected error occurred: " + e);
+            return Result.fail(ErrorCode.INTERNAL_ERROR, e.getMessage());
+        }
+    }
+
+    public Result<Boolean> endsWithSeven(int number){
+        try {
+            Boolean result = service.endsWithSeven(number);
+            return Result.ok(result);
+        } catch(AmazingNumbersException e){
+            return Result.fail(ErrorCode.GENERAL_ERROR, e.getMessage());
+        } catch(Exception e){
+            System.out.println("An unexpected error occurred: " + e);
+            return Result.fail(ErrorCode.INTERNAL_ERROR, e.getMessage());
         }
     }
 
