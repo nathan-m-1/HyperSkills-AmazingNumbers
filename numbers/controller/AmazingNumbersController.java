@@ -3,11 +3,11 @@ package numbers.controller;
 import numbers.application.AmazingNumbersService;
 import numbers.model.AmazingNumbersException;
 
-public class ConsoleAmazingNumbersController {
+public class AmazingNumbersController {
 
     private final AmazingNumbersService service;
 
-    public ConsoleAmazingNumbersController(AmazingNumbersService service){
+    public AmazingNumbersController(AmazingNumbersService service){
         this.service = service;
     }
 
@@ -18,6 +18,9 @@ public class ConsoleAmazingNumbersController {
             return Result.ok(result);
         } catch(AmazingNumbersException e) {
             return Result.fail(ErrorCode.GENERAL_ERROR, e.getMessage());
+        } catch (Exception e) {
+            System.out.println("An unexpected error occurred: " + e);
+            return Result.fail(ErrorCode.INTERNAL_ERROR, e.getMessage());
         }
     }
 
