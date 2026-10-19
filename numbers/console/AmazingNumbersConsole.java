@@ -17,31 +17,34 @@ public class AmazingNumbersConsole {
 
         System.out.println("Enter a natural number: ");
         int number = input.readIntInput();
-        System.out.printf("Properties of %d", number);
+        StringBuilder sb = new StringBuilder(String.format("Properties of %d%n", number));
 
         try {
-            checkEvenNumber(number);
-            checkBuzzNumber(number);
-            checkDuckNumber(number);
+            sb.append(checkEvenNumber(number));
+            sb.append(checkBuzzNumber(number));
+            sb.append(checkDuckNumber(number));
+            System.out.printf(sb.toString());
         } catch(RuntimeException e){
             System.out.println(e.getMessage());
         }
     }
 
-    private void checkEvenNumber(int number) {
+    private String checkEvenNumber(int number) {
+        StringBuilder sb = new StringBuilder();
         Result<Boolean> result = controller.isEven(number);
         if(result.isSuccess()){
-            System.out.printf("even: %b%n", result.getValue());
-            System.out.printf(" odd: %b%n", !result.getValue());
+            sb.append(String.format("\teven: %b%n", result.getValue()));
+            sb.append(String.format("\t odd: %b%n", !result.getValue()));
         } else {
             throw new RuntimeException(result.getErrorMessage());
         }
+        return sb.toString();
     }
 
-    private void checkBuzzNumber(int number){
+    private String checkBuzzNumber(int number){
         Boolean isDivisibleBySeven = isDivisibleBySeven(number);
         Boolean endsWithSeven = endsWithSeven(number);
-        System.out.printf("buzz: %b%n", isDivisibleBySeven || endsWithSeven);
+        return String.format("\tbuzz: %b%n", isDivisibleBySeven || endsWithSeven);
     }
 
     private Boolean isDivisibleBySeven(int number){
@@ -62,10 +65,10 @@ public class AmazingNumbersConsole {
         }
     }
 
-    private void checkDuckNumber(int number){
+    private String checkDuckNumber(int number){
         Result<Boolean> result = controller.isDuckNumber(number);
         if(result.isSuccess()){
-            System.out.printf("duck: %b", result.getValue());
+            return String.format("\tduck: %b%n", result.getValue());
         } else {
             throw new RuntimeException(result.getErrorMessage());
         }
