@@ -15,6 +15,7 @@ public class ConsoleInput {
             return Integer.parseInt(scanner.nextLine());
         } catch(NumberFormatException e) {
             System.out.println("This number is not natural!");
+            throw e;
         }
     }
 }

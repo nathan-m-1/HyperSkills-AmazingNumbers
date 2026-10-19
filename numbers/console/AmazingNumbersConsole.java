@@ -18,31 +18,35 @@ public class AmazingNumbersConsole {
         System.out.println("Enter a natural number: ");
         int number = input.readIntInput();
 
-        System.out.println(checkEvenNumber(number));
-        System.out.println(checkBuzzNumber(number));
-    }
-
-    private String checkEvenNumber(int number) {
-        Result<Boolean> result = controller.isEven(number);
-        if(result.isSuccess()){
-            return String.format("This number is %s.", result.getValue() ? "Even" : "Odd");
-        } else {
-            return result.getErrorMessage();
+        try {
+            checkEvenNumber(number);
+            checkBuzzNumber(number);
+        } catch(RuntimeException e){
+            System.out.println(e.getMessage());
         }
     }
 
-    private String checkBuzzNumber(int number){
+    private void checkEvenNumber(int number) {
+        Result<Boolean> result = controller.isEven(number);
+        if(result.isSuccess()){
+            System.out.printf("This number is %s.%n", result.getValue() ? "Even" : "Odd");
+        } else {
+            throw new RuntimeException(result.getErrorMessage());
+        }
+    }
+
+    private void checkBuzzNumber(int number){
         Boolean isDivisibleBySeven = isDivisibleBySeven(number);
         Boolean endsWithSeven = endsWithSeven(number);
 
         StringBuilder sb = new StringBuilder();
         if(isDivisibleBySeven || endsWithSeven){
-            sb.append("It is a Buzz number.%n");
+            sb.append(String.format("It is a Buzz number.%n"));
         } else {
-            sb.append("It is not a Buzz number.%n");
+            sb.append(String.format("It is not a Buzz number.%n"));
         }
 
-        sb.append("Explanation:%n");
+        sb.append(String.format("Explanation:%n"));
 
         if(isDivisibleBySeven && endsWithSeven){
             sb.append(String.format("%d is divisible by 7 and ends with 7.", number));
@@ -54,7 +58,7 @@ public class AmazingNumbersConsole {
            sb.append(String.format("%d is neither divisible by 7 nor does it end with 7.", number));
         }
 
-        return sb.toString();
+        System.out.println(sb.toString());
     }
 
     private Boolean isDivisibleBySeven(int number){
@@ -63,8 +67,7 @@ public class AmazingNumbersConsole {
         if(result.isSuccess()){
             return result.getValue();
         } else {
-            System.out.println(result.getErrorMessage());
-            throw new RuntimeException();
+            throw new RuntimeException(result.getErrorMessage());
         }
     }
 
@@ -74,8 +77,7 @@ public class AmazingNumbersConsole {
         if(result.isSuccess()){
             return result.getValue();
         } else {
-            System.out.println(result.getErrorMessage());
-            throw new RuntimeException();
+            throw new RuntimeException(result.getErrorMessage());
         }
     }
 }

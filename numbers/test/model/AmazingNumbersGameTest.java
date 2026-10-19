@@ -1,6 +1,7 @@
 package numbers.test.model;
 
 import numbers.model.AmazingNumbersGame;
+import numbers.model.NotNaturalNumberException;
 
 public class AmazingNumbersGameTest {
 
@@ -22,6 +23,7 @@ public class AmazingNumbersGameTest {
         runTest(test::shouldReturnFalseWhenNumberIsNotDivisibleBySeven, "shouldReturnFalseWhenNumberIsNotDivisibleBySeven");
         runTest(test::shouldReturnTrueWhenNumberEndsWithSeven, "shouldReturnTrueWhenNumberEndsWithSeven");
         runTest(test::shouldReturnFalseWhenNumberNotEndsWithSeven, "shouldReturnFalseWhenNumberNotEndsWithSeven");
+        runTest(test::shouldReturnExceptionWhenIsNotNaturalNumber, "shouldReturnExceptionWhenIsNotNaturalNumber");
 
 
         System.out.println("Passed: " + passed);
@@ -91,6 +93,25 @@ public class AmazingNumbersGameTest {
         boolean endsWithSeven = game.endsWithSeven(50);
         if(expected != endsWithSeven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, endsWithSeven));
+        }
+    }
+
+    private void shouldReturnExceptionWhenIsNotNaturalNumber(){
+
+        boolean isDivisibleBySeven = false;
+        try {
+            isDivisibleBySeven = game.isDivisibleBySeven(-10);
+            throw new AssertionError(String.format("Expected %s but got %B",
+                    NotNaturalNumberException.class.getSimpleName(),
+                    isDivisibleBySeven
+            ));
+        } catch(NotNaturalNumberException e) {
+            // Expected result
+        } catch (Exception e) {
+            throw new AssertionError(String.format("Expected %s, but got %s",
+                    NotNaturalNumberException.class.getSimpleName(),
+                    e.getClass().getSimpleName()
+            ));
         }
     }
 }
