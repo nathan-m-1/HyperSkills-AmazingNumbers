@@ -55,4 +55,17 @@ public class AmazingNumbersController {
         }
     }
 
+    public Result<Boolean> isDuckNumber(int number){
+        try{
+            Boolean result = service.isDuckNumber(number);
+            return Result.ok(result);
+        } catch(NotNaturalNumberException e){
+            return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
+        } catch(AmazingNumbersException e){
+            return Result.fail(ErrorCode.GENERAL_ERROR, ErrorCode.GENERAL_ERROR.getMessage());
+        } catch(Exception e){
+            System.out.println("An unexpected error occurred: " + e);
+            return Result.fail(ErrorCode.INTERNAL_ERROR, ErrorCode.INTERNAL_ERROR.getMessage());
+        }
+    }
 }

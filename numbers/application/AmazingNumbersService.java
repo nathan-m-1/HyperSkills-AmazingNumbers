@@ -21,4 +21,8 @@ public class AmazingNumbersService {
     public boolean endsWithSeven(int number){
         return game.endsWithSeven(number);
     }
+
+    public boolean isDuckNumber(int number){
+        return game.isDuckNumber(number);
+    }
 }

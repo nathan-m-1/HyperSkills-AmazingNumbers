@@ -17,10 +17,12 @@ public class AmazingNumbersConsole {
 
         System.out.println("Enter a natural number: ");
         int number = input.readIntInput();
+        System.out.printf("Properties of %d", number);
 
         try {
             checkEvenNumber(number);
             checkBuzzNumber(number);
+            checkDuckNumber(number);
         } catch(RuntimeException e){
             System.out.println(e.getMessage());
         }
@@ -29,7 +31,8 @@ public class AmazingNumbersConsole {
     private void checkEvenNumber(int number) {
         Result<Boolean> result = controller.isEven(number);
         if(result.isSuccess()){
-            System.out.printf("This number is %s.%n", result.getValue() ? "Even" : "Odd");
+            System.out.printf("even: %b%n", result.getValue());
+            System.out.printf(" odd: %b%n", !result.getValue());
         } else {
             throw new RuntimeException(result.getErrorMessage());
         }
@@ -38,32 +41,11 @@ public class AmazingNumbersConsole {
     private void checkBuzzNumber(int number){
         Boolean isDivisibleBySeven = isDivisibleBySeven(number);
         Boolean endsWithSeven = endsWithSeven(number);
-
-        StringBuilder sb = new StringBuilder();
-        if(isDivisibleBySeven || endsWithSeven){
-            sb.append(String.format("It is a Buzz number.%n"));
-        } else {
-            sb.append(String.format("It is not a Buzz number.%n"));
-        }
-
-        sb.append(String.format("Explanation:%n"));
-
-        if(isDivisibleBySeven && endsWithSeven){
-            sb.append(String.format("%d is divisible by 7 and ends with 7.", number));
-        } else if (isDivisibleBySeven){
-            sb.append(String.format("%d is divisible by 7.", number));
-        } else if(endsWithSeven){
-            sb.append(String.format("%d ends with 7.", number));
-        } else {
-           sb.append(String.format("%d is neither divisible by 7 nor does it end with 7.", number));
-        }
-
-        System.out.println(sb.toString());
+        System.out.printf("buzz: %b%n", isDivisibleBySeven || endsWithSeven);
     }
 
     private Boolean isDivisibleBySeven(int number){
         Result<Boolean> result = controller.isDivisibleBySeven(number);
-
         if(result.isSuccess()){
             return result.getValue();
         } else {
@@ -73,9 +55,17 @@ public class AmazingNumbersConsole {
 
     private Boolean endsWithSeven(int number){
         Result<Boolean> result = controller.endsWithSeven(number);
-
         if(result.isSuccess()){
             return result.getValue();
+        } else {
+            throw new RuntimeException(result.getErrorMessage());
+        }
+    }
+
+    private void checkDuckNumber(int number){
+        Result<Boolean> result = controller.isDuckNumber(number);
+        if(result.isSuccess()){
+            System.out.printf("duck: %b", result.getValue());
         } else {
             throw new RuntimeException(result.getErrorMessage());
         }

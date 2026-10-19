@@ -17,6 +17,11 @@ public class AmazingNumbersGame {
         return number % 10 == 7;
     }
 
+    public boolean isDuckNumber(int number){
+        validNaturalNumber(number);
+        return String.valueOf(number).contains("0");
+    }
+
     private void validNaturalNumber(int number){
         if(number <= 0){
             throw new NotNaturalNumberException("The number must be a natural number greater than zero");

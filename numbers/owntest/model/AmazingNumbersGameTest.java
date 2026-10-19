@@ -1,4 +1,4 @@
-package numbers.test.model;
+package numbers.owntest.model;
 
 import numbers.model.AmazingNumbersGame;
 import numbers.model.NotNaturalNumberException;
@@ -12,7 +12,7 @@ public class AmazingNumbersGameTest {
 
     public static void main(String[] args) {
 
-        System.out.println("************ Running Test ***********");
+        System.out.printf("%n************ Running Test ***********%n");
 
         AmazingNumbersGameTest test = new AmazingNumbersGameTest();
         test.init();
@@ -24,7 +24,8 @@ public class AmazingNumbersGameTest {
         runTest(test::shouldReturnTrueWhenNumberEndsWithSeven, "shouldReturnTrueWhenNumberEndsWithSeven");
         runTest(test::shouldReturnFalseWhenNumberNotEndsWithSeven, "shouldReturnFalseWhenNumberNotEndsWithSeven");
         runTest(test::shouldReturnExceptionWhenIsNotNaturalNumber, "shouldReturnExceptionWhenIsNotNaturalNumber");
-
+        runTest(test::shouldReturnTrueWhenIsDuckNumber, "shouldReturnTrueWhenIsDuckNumber");
+        runTest(test::shouldReturnFalseWhenIsNotDuckNumber, "shouldReturnFalseWhenIsNotDuckNumber");
 
         System.out.println("Passed: " + passed);
         System.out.println("Failed: " + failed);
@@ -112,6 +113,22 @@ public class AmazingNumbersGameTest {
                     NotNaturalNumberException.class.getSimpleName(),
                     e.getClass().getSimpleName()
             ));
+        }
+    }
+
+    private void shouldReturnTrueWhenIsDuckNumber(){
+        boolean expected = true;
+        boolean result = game.isDuckNumber(640860);
+        if(expected != result) {
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
+        }
+    }
+
+    private void shouldReturnFalseWhenIsNotDuckNumber(){
+        boolean expected = false;
+        boolean result = game.isDuckNumber(936512);
+        if(expected != result){
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
     }
 }
