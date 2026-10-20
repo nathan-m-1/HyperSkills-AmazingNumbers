@@ -16,14 +16,14 @@ public class AmazingNumbersConsole {
     public void start(){
 
         System.out.println("Enter a natural number:");
-        int number = input.readIntInput();
-        StringBuilder sb = new StringBuilder(String.format("Properties of %d%n", number));
 
         try {
-            sb.append(checkEvenNumber(number));
-            sb.append(checkBuzzNumber(number));
-            sb.append(checkDuckNumber(number));
-            System.out.print(sb);
+            int number = input.readIntInput();
+            String properties = String.format("Properties of %d%n", number) +
+                    checkEvenNumber(number) +
+                    checkBuzzNumber(number) +
+                    checkDuckNumber(number);
+            System.out.print(properties);
         } catch(RuntimeException e){
             System.out.println(e.getMessage());
         }
