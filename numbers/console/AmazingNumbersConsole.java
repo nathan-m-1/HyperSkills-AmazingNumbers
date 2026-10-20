@@ -39,12 +39,12 @@ public class AmazingNumbersConsole {
     }
 
     private String checkBuzzNumber(int number){
-        Boolean isDivisibleBySeven = isDivisibleBySeven(number);
-        Boolean endsWithSeven = endsWithSeven(number);
+        boolean isDivisibleBySeven = isDivisibleBySeven(number);
+        boolean endsWithSeven = endsWithSeven(number);
         return String.format("\tbuzz: %b%n", isDivisibleBySeven || endsWithSeven);
     }
 
-    private Boolean isDivisibleBySeven(int number){
+    private boolean isDivisibleBySeven(int number){
         Result<Boolean> result = controller.isDivisibleBySeven(number);
         if(!result.isSuccess()) {
             throw new RuntimeException(result.getErrorMessage());
@@ -52,7 +52,7 @@ public class AmazingNumbersConsole {
         return result.getValue();
     }
 
-    private Boolean endsWithSeven(int number){
+    private boolean endsWithSeven(int number){
         Result<Boolean> result = controller.endsWithSeven(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());

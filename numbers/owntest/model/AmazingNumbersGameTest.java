@@ -43,7 +43,7 @@ public class AmazingNumbersGameTest {
         try {
             test.run();
             passed++;
-        } catch(AssertionError e) {
+        } catch(AssertionError | RuntimeException e) {
             System.out.printf("%s FAILED: %s%n", testName, e.getMessage());
             failed++;
         }
