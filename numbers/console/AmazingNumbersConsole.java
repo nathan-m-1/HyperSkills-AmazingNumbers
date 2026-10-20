@@ -15,7 +15,7 @@ public class AmazingNumbersConsole {
 
     public void start(){
 
-        System.out.println("Enter a natural number: ");
+        System.out.println("Enter a natural number:");
         int number = input.readIntInput();
         StringBuilder sb = new StringBuilder(String.format("Properties of %d%n", number));
 
@@ -23,22 +23,19 @@ public class AmazingNumbersConsole {
             sb.append(checkEvenNumber(number));
             sb.append(checkBuzzNumber(number));
             sb.append(checkDuckNumber(number));
-            System.out.printf(sb.toString());
+            System.out.print(sb);
         } catch(RuntimeException e){
             System.out.println(e.getMessage());
         }
     }
 
     private String checkEvenNumber(int number) {
-        StringBuilder sb = new StringBuilder();
         Result<Boolean> result = controller.isEven(number);
-        if(result.isSuccess()){
-            sb.append(String.format("\teven: %b%n", result.getValue()));
-            sb.append(String.format("\t odd: %b%n", !result.getValue()));
-        } else {
+        if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }
-        return sb.toString();
+        return String.format("\teven: %b%n", result.getValue()) +
+                String.format("\t odd: %b%n", !result.getValue());
     }
 
     private String checkBuzzNumber(int number){
@@ -49,28 +46,25 @@ public class AmazingNumbersConsole {
 
     private Boolean isDivisibleBySeven(int number){
         Result<Boolean> result = controller.isDivisibleBySeven(number);
-        if(result.isSuccess()){
-            return result.getValue();
-        } else {
+        if(!result.isSuccess()) {
             throw new RuntimeException(result.getErrorMessage());
         }
+        return result.getValue();
     }
 
     private Boolean endsWithSeven(int number){
         Result<Boolean> result = controller.endsWithSeven(number);
-        if(result.isSuccess()){
-            return result.getValue();
-        } else {
+        if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }
+        return result.getValue();
     }
 
     private String checkDuckNumber(int number){
         Result<Boolean> result = controller.isDuckNumber(number);
-        if(result.isSuccess()){
-            return String.format("\tduck: %b%n", result.getValue());
-        } else {
+        if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }
+        return String.format("\tduck: %b%n", result.getValue());
     }
 }
