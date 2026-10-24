@@ -25,4 +25,8 @@ public class AmazingNumbersService {
     public boolean isDuckNumber(int number){
         return game.isDuckNumber(number);
     }
+
+    public boolean isPalindromic(int number){
+        return game.isPalindromic(number);
+    }
 }

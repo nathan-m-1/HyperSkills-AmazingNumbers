@@ -26,6 +26,8 @@ public class AmazingNumbersGameTest {
         runTest(test::shouldReturnExceptionWhenIsNotNaturalNumber, "shouldReturnExceptionWhenIsNotNaturalNumber");
         runTest(test::shouldReturnTrueWhenIsDuckNumber, "shouldReturnTrueWhenIsDuckNumber");
         runTest(test::shouldReturnFalseWhenIsNotDuckNumber, "shouldReturnFalseWhenIsNotDuckNumber");
+        runTest(test::shouldReturnTrueWhenIsPalindromic, "shouldReturnTrueWhenIsPalindromic");
+        runTest(test::shouldReturnFalseWhenIsNotPalindromic, "shouldReturnFalseWhenIsNotPalindromic");
 
         System.out.println("Passed: " + passed);
         System.out.println("Failed: " + failed);
@@ -127,6 +129,22 @@ public class AmazingNumbersGameTest {
     private void shouldReturnFalseWhenIsNotDuckNumber(){
         boolean expected = false;
         boolean result = game.isDuckNumber(936512);
+        if(expected != result){
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
+        }
+    }
+
+    private void shouldReturnTrueWhenIsPalindromic(){
+        boolean expected = true;
+        boolean result = game.isPalindromic(12321);
+        if(expected != result){
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
+        }
+    }
+
+    private void shouldReturnFalseWhenIsNotPalindromic(){
+        boolean expected = false;
+        boolean result = game.isPalindromic(12345);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }

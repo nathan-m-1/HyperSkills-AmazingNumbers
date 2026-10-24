@@ -29,6 +29,10 @@ public class AmazingNumbersController {
         return execute(() -> service.isDuckNumber(number));
     }
 
+    public Result<Boolean> isPalindromic(int number){
+        return execute(() -> service.isPalindromic(number));
+    }
+
     private <T> Result<T> execute(Supplier<T> action){
         try{
             return Result.ok(action.get());

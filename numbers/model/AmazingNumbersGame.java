@@ -22,6 +22,12 @@ public class AmazingNumbersGame {
         return String.valueOf(number).contains("0");
     }
 
+    public boolean isPalindromic(int number){
+        String original = String.valueOf(number);
+        String reversed = new StringBuilder(original).reverse().toString();
+        return original.equals(reversed);
+    }
+
     private void validateNaturalNumber(int number){
         if(number <= 0){
             throw new NotNaturalNumberException("The number must be a natural number greater than zero");
