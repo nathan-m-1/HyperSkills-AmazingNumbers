@@ -21,7 +21,7 @@ public class AmazingNumbersConsole {
         System.out.printf("Supported requests:%n");
         System.out.printf("- enter a natural number to know its properties;%n");
         System.out.printf("- enter 0 to exit.%n%n");
-        int number = showPromptAndReadOption();
+        long number = showPromptAndReadOption();
 
         try {
             while(number != 0){
@@ -38,12 +38,12 @@ public class AmazingNumbersConsole {
         }
     }
 
-    private int showPromptAndReadOption() {
+    private long showPromptAndReadOption() {
         System.out.print("Enter a request: ");
         return input.readIntInput();
     }
 
-    private String checkEvenNumber(int number) {
+    private String checkEvenNumber(long number) {
         Result<Boolean> result = controller.isEven(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
@@ -52,13 +52,13 @@ public class AmazingNumbersConsole {
                 String.format("\t odd: %b%n", !result.getValue());
     }
 
-    private String checkBuzzNumber(int number){
+    private String checkBuzzNumber(long number){
         boolean isDivisibleBySeven = isDivisibleBySeven(number);
         boolean endsWithSeven = endsWithSeven(number);
         return String.format("\tbuzz: %b%n", isDivisibleBySeven || endsWithSeven);
     }
 
-    private boolean isDivisibleBySeven(int number){
+    private boolean isDivisibleBySeven(long number){
         Result<Boolean> result = controller.isDivisibleBySeven(number);
         if(!result.isSuccess()) {
             throw new RuntimeException(result.getErrorMessage());
@@ -66,7 +66,7 @@ public class AmazingNumbersConsole {
         return result.getValue();
     }
 
-    private boolean endsWithSeven(int number){
+    private boolean endsWithSeven(long number){
         Result<Boolean> result = controller.endsWithSeven(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
@@ -74,7 +74,7 @@ public class AmazingNumbersConsole {
         return result.getValue();
     }
 
-    private String checkDuckNumber(int number){
+    private String checkDuckNumber(long number){
         Result<Boolean> result = controller.isDuckNumber(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
@@ -82,7 +82,7 @@ public class AmazingNumbersConsole {
         return String.format("\tduck: %b%n", result.getValue());
     }
 
-    private String checkPalindromicNumber(int number){
+    private String checkPalindromicNumber(long number){
         Result<Boolean> result = controller.isPalindromic(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());

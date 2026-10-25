@@ -10,23 +10,23 @@ public class AmazingNumbersService {
         this.game = game;
     }
 
-    public boolean isEven(int number){
+    public boolean isEven(long number){
         return game.isEven(number);
     }
 
-    public boolean isDivisibleBySeven(int number){
+    public boolean isDivisibleBySeven(long number){
         return game.isDivisibleBySeven(number);
     }
 
-    public boolean endsWithSeven(int number){
+    public boolean endsWithSeven(long number){
         return game.endsWithSeven(number);
     }
 
-    public boolean isDuckNumber(int number){
+    public boolean isDuckNumber(long number){
         return game.isDuckNumber(number);
     }
 
-    public boolean isPalindromic(int number){
+    public boolean isPalindromic(long number){
         return game.isPalindromic(number);
     }
 }

@@ -13,23 +13,23 @@ public class AmazingNumbersController {
         this.service = service;
     }
 
-    public Result<Boolean> isEven(int number){
+    public Result<Boolean> isEven(long number){
         return execute(() -> service.isEven(number));
     }
 
-    public Result<Boolean> isDivisibleBySeven(int number){
+    public Result<Boolean> isDivisibleBySeven(long number){
         return execute(() -> service.isDivisibleBySeven(number));
     }
 
-    public Result<Boolean> endsWithSeven(int number){
+    public Result<Boolean> endsWithSeven(long number){
         return execute(() -> service.endsWithSeven(number));
     }
 
-    public Result<Boolean> isDuckNumber(int number){
+    public Result<Boolean> isDuckNumber(long number){
         return execute(() -> service.isDuckNumber(number));
     }
 
-    public Result<Boolean> isPalindromic(int number){
+    public Result<Boolean> isPalindromic(long number){
         return execute(() -> service.isPalindromic(number));
     }
 

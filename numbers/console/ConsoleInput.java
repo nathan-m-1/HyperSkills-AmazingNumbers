@@ -10,9 +10,9 @@ public class ConsoleInput {
         this.scanner = new Scanner(System.in);
     }
 
-    public int readIntInput(){
+    public long readIntInput(){
         try {
-            return Integer.parseInt(scanner.nextLine());
+            return Long.parseLong(scanner.nextLine());
         } catch(NumberFormatException e) {
             throw new NumberFormatException("The first parameter should be a natural number or zero.");
         }
