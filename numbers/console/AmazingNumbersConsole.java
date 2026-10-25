@@ -3,6 +3,8 @@ package numbers.console;
 import numbers.controller.AmazingNumbersController;
 import numbers.controller.Result;
 
+import java.util.Locale;
+
 public class AmazingNumbersConsole {
 
     private final AmazingNumbersController controller;
@@ -15,7 +17,7 @@ public class AmazingNumbersConsole {
 
     public void start(){
 
-        System.out.prinf("Welcome to Amazing Numbers!%n%n");
+        System.out.printf("Welcome to Amazing Numbers!%n%n");
         System.out.printf("Supported requests:%n");
         System.out.printf("- enter a natural number to know its properties;%n");
         System.out.printf("- enter 0 to exit.%n");
