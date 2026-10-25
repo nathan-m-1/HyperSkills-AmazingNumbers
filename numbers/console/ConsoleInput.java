@@ -14,7 +14,7 @@ public class ConsoleInput {
         try {
             return Integer.parseInt(scanner.nextLine());
         } catch(NumberFormatException e) {
-            throw new NumberFormatException("This number is not natural!");
+            throw new NumberFormatException("The first parameter should be a natural number or zero.");
         }
     }
 }
