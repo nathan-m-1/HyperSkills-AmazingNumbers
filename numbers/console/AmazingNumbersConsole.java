@@ -17,11 +17,11 @@ public class AmazingNumbersConsole {
 
     public void start(){
 
-        System.out.printf("Welcome to Amazing Numbers!%n%n");
+        System.out.printf("%nWelcome to Amazing Numbers!%n%n");
         System.out.printf("Supported requests:%n");
         System.out.printf("- enter a natural number to know its properties;%n");
-        System.out.printf("- enter 0 to exit.%n");
-        int number = showPromtAndReadOption();
+        System.out.printf("- enter 0 to exit.%n%n");
+        int number = showPromptAndReadOption();
 
         try {
             while(number != 0){
@@ -31,17 +31,16 @@ public class AmazingNumbersConsole {
                         checkDuckNumber(number) +
                         checkPalindromicNumber(number);
                 System.out.print(properties);
-                number = showPromtAndReadOption();
+                number = showPromptAndReadOption();
             }
         } catch(RuntimeException e){
             System.out.println(e.getMessage());
         }
     }
 
-    private int showPromtAndReadOption() {
+    private int showPromptAndReadOption() {
         System.out.print("Enter a request:");
-        int number = input.readIntInput();
-        return number;
+        return input.readIntInput();
     }
 
     private String checkEvenNumber(int number) {
