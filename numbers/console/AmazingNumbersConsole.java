@@ -39,7 +39,7 @@ public class AmazingNumbersConsole {
     }
 
     private int showPromptAndReadOption() {
-        System.out.print("Enter a request:");
+        System.out.print("Enter a request: ");
         return input.readIntInput();
     }
 
