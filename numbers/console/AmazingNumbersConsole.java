@@ -17,29 +17,35 @@ public class AmazingNumbersConsole {
 
     public void start(){
 
-        System.out.printf("%nWelcome to Amazing Numbers!%n%n");
-        System.out.printf("Supported requests:%n");
-        System.out.printf("- enter a natural number to know its properties;%n");
-        System.out.printf("- enter 0 to exit.%n%n");
+        showMenu();
         long number = showPromptAndReadOption();
 
-        try {
-            while(number != 0){
-                String properties = String.format(Locale.US, "Properties of %,d%n", number) +
+        while(number != 0){
+            try {
+                String properties = String.format(Locale.US, "%nProperties of %,d%n", number) +
                         checkEvenNumber(number) +
                         checkBuzzNumber(number) +
                         checkDuckNumber(number) +
                         checkPalindromicNumber(number);
-                System.out.print(properties);
-                number = showPromptAndReadOption();
+                System.out.println(properties);
+            } catch(RuntimeException e){
+                System.out.printf("%n%s%n", e.getMessage());
             }
-        } catch(RuntimeException e){
-            System.out.println(e.getMessage());
+            number = showPromptAndReadOption();
         }
+
+        System.out.printf("%nGoodbye!");
+    }
+
+    private static void showMenu() {
+        System.out.printf("%nWelcome to Amazing Numbers!%n%n");
+        System.out.printf("Supported requests:%n");
+        System.out.printf("- enter a natural number to know its properties;%n");
+        System.out.printf("- enter 0 to exit.%n");
     }
 
     private long showPromptAndReadOption() {
-        System.out.print("Enter a request: ");
+        System.out.printf("%nEnter a request: ");
         return input.readIntInput();
     }
 
@@ -87,6 +93,6 @@ public class AmazingNumbersConsole {
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }
-        return String.format("\tpalindromic: %b%n", result.getValue());
+        return String.format("\tpalindromic: %b", result.getValue());
     }
 }

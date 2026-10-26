@@ -23,6 +23,7 @@ public class AmazingNumbersGame {
     }
 
     public boolean isPalindromic(long number){
+        validateNaturalNumber(number);
         String original = String.valueOf(number);
         String reversed = new StringBuilder(original).reverse().toString();
         return original.equals(reversed);
@@ -30,7 +31,7 @@ public class AmazingNumbersGame {
 
     private void validateNaturalNumber(long number){
         if(number <= 0){
-            throw new NotNaturalNumberException("The number must be a natural number greater than zero");
+            throw new NotNaturalNumberException();
         }
     }
 }
