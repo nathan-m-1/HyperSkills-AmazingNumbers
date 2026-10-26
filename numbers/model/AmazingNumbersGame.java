@@ -2,9 +2,24 @@ package numbers.model;
 
 public class AmazingNumbersGame {
 
+    public GameResult revealAmazingNumbers(long number){
+        return new GameResult(
+                isBuzzNumber(number),
+                isDuckNumber(number),
+                isPalindromic(number),
+                isGapful(number),
+                isEven(number),
+                isOdd(number)
+        );
+    }
+
     public boolean isEven(long number) {
         validateNaturalNumber(number);
         return number % 2 == 0;
+    }
+
+    public boolean isOdd(long number) {
+        return !isEven(number);
     }
 
     public boolean isDivisibleBySeven(long number) {
@@ -29,9 +44,24 @@ public class AmazingNumbersGame {
         return original.equals(reversed);
     }
 
+    public boolean isGapful(long number){
+        if(number < 100){
+            return false;
+        }
+        String numberString = String.valueOf(number);
+        char firstDigit = numberString.charAt(0);
+        char lastDigit = numberString.charAt(numberString.length() -1);
+        int divisor = Integer.parseInt("" + firstDigit + lastDigit);
+        return (number % divisor) == 0;
+    }
+
     private void validateNaturalNumber(long number){
         if(number <= 0){
             throw new NotNaturalNumberException();
         }
+    }
+
+    private boolean isBuzzNumber(long number){
+        return isDivisibleBySeven(number) || endsWithSeven(number);
     }
 }

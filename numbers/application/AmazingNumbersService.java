@@ -1,6 +1,7 @@
 package numbers.application;
 
 import numbers.model.AmazingNumbersGame;
+import numbers.model.GameResult;
 
 public class AmazingNumbersService {
 
@@ -28,5 +29,9 @@ public class AmazingNumbersService {
 
     public boolean isPalindromic(long number){
         return game.isPalindromic(number);
+    }
+
+    public GameResult revealAmazingNumbers(long number){
+        return game.revealAmazingNumbers(number);
     }
 }

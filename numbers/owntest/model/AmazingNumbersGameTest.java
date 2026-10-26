@@ -28,6 +28,8 @@ public class AmazingNumbersGameTest {
         runTest(test::shouldReturnFalseWhenIsNotDuckNumber, "shouldReturnFalseWhenIsNotDuckNumber");
         runTest(test::shouldReturnTrueWhenIsPalindromic, "shouldReturnTrueWhenIsPalindromic");
         runTest(test::shouldReturnFalseWhenIsNotPalindromic, "shouldReturnFalseWhenIsNotPalindromic");
+        runTest(test::shouldReturnTrueWhenIsGapful, "shouldReturnTrueWhenIsGapful");
+        runTest(test::shouldReturnFalseWhenIsNotGapful, "shouldReturnFalseWhenIsNotGapful");
 
         System.out.println("Passed: " + passed);
         System.out.println("Failed: " + failed);
@@ -145,6 +147,22 @@ public class AmazingNumbersGameTest {
     private void shouldReturnFalseWhenIsNotPalindromic(){
         boolean expected = false;
         boolean result = game.isPalindromic(12345);
+        if(expected != result){
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
+        }
+    }
+
+    private void shouldReturnTrueWhenIsGapful(){
+        boolean expected = true;
+        boolean result = game.isGapful(7881);
+        if(expected != result){
+            throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
+        }
+    }
+
+    private void shouldReturnFalseWhenIsNotGapful(){
+        boolean expected = false;
+        boolean result = game.isGapful(78813);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }

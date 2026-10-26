@@ -41,6 +41,10 @@ public class AmazingNumbersConsole {
         System.out.printf("%nWelcome to Amazing Numbers!%n%n");
         System.out.printf("Supported requests:%n");
         System.out.printf("- enter a natural number to know its properties;%n");
+        System.out.printf("- enter two natural numbers to obtain the properties of the list:%n");
+        System.out.printf("\t* the first parameter represents a starting number;%n");
+        System.out.printf("\t* the second parameter shows how many consecutive numbers are to be processed;%n");
+        System.out.printf("- separate the parameters with one space;%n");
         System.out.printf("- enter 0 to exit.%n");
     }
 

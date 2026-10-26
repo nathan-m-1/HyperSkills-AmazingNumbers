@@ -1,6 +1,7 @@
 package numbers.controller;
 
 import numbers.application.AmazingNumbersService;
+import numbers.model.GameResult;
 import numbers.model.NotNaturalNumberException;
 
 import java.util.function.Supplier;
@@ -31,6 +32,19 @@ public class AmazingNumbersController {
 
     public Result<Boolean> isPalindromic(long number){
         return execute(() -> service.isPalindromic(number));
+    }
+
+    private Result<GameResultDto> revealAmazingNumbers(long number){
+        try{
+            GameResult gameResult = service.revealAmazingNumbers(number);
+            return Result.ok(GameResultDto.fromDomain(gameResult));
+        } catch(NotNaturalNumberException e){
+            return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
+        } catch(Exception e){
+            System.err.println("An unexpected error occurred:");
+            e.printStackTrace(System.err);
+            return Result.fail(ErrorCode.INTERNAL_ERROR, ErrorCode.INTERNAL_ERROR.getMessage());
+        }
     }
 
     private <T> Result<T> execute(Supplier<T> action){
