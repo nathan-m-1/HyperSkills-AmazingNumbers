@@ -34,7 +34,7 @@ public class AmazingNumbersController {
         return execute(() -> service.isPalindromic(number));
     }
 
-    private Result<GameResultDto> revealAmazingNumbers(long number){
+    public Result<GameResultDto> revealAmazingNumbers(long number){
         try{
             GameResult gameResult = service.revealAmazingNumbers(number);
             return Result.ok(GameResultDto.fromDomain(gameResult));

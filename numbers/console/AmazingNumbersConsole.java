@@ -1,6 +1,7 @@
 package numbers.console;
 
 import numbers.controller.AmazingNumbersController;
+import numbers.controller.GameResultDto;
 import numbers.controller.Result;
 
 import java.util.Locale;
@@ -18,20 +19,43 @@ public class AmazingNumbersConsole {
     public void start(){
 
         showMenu();
-        long number = showPromptAndReadOption();
+        Long[] numbers = showPromptAndReadOption();
 
-        while(number != 0){
-            try {
-                String properties = String.format(Locale.US, "%nProperties of %,d%n", number) +
-                        checkEvenNumber(number) +
-                        checkBuzzNumber(number) +
-                        checkDuckNumber(number) +
-                        checkPalindromicNumber(number);
-                System.out.println(properties);
-            } catch(RuntimeException e){
-                System.out.printf("%n%s%n", e.getMessage());
+        while(numbers.length == 0 || numbers[0] != 0){
+
+            if(numbers.length == 0){
+                showPromptAndReadOption();
+                continue;
             }
-            number = showPromptAndReadOption();
+
+            if(numbers.length == 1){
+                try {
+                    GameResultDto result = revealAmazingNumbers(numbers[0]);
+                    String properties = String.format(Locale.US, """
+                            Properties of %,d
+                            buzz: %s
+                            duck: %s
+                            palindromic: %s
+                            gapful: %s
+                            even: %s
+                            odd: %s
+                           """,
+                            numbers[0],
+                            result.isBuzz(),
+                            result.isDuck(),
+                            result.isPalindromic(),
+                            result.isGapful(),
+                            result.isEven(),
+                            result.isOdd()
+                    );
+                    System.out.println(properties);
+                } catch(RuntimeException e){
+                    System.out.printf("%n%s%n", e.getMessage());
+                }
+            }
+
+
+            numbers = showPromptAndReadOption();
         }
 
         System.out.printf("%nGoodbye!");
@@ -48,55 +72,17 @@ public class AmazingNumbersConsole {
         System.out.printf("- enter 0 to exit.%n");
     }
 
-    private long showPromptAndReadOption() {
+    private Long[] showPromptAndReadOption() {
         System.out.printf("%nEnter a request: ");
-        return input.readIntInput();
+        return input.readNumbers();
     }
 
-    private String checkEvenNumber(long number) {
-        Result<Boolean> result = controller.isEven(number);
-        if(!result.isSuccess()){
-            throw new RuntimeException(result.getErrorMessage());
-        }
-        return String.format("\teven: %b%n", result.getValue()) +
-                String.format("\t odd: %b%n", !result.getValue());
-    }
-
-    private String checkBuzzNumber(long number){
-        boolean isDivisibleBySeven = isDivisibleBySeven(number);
-        boolean endsWithSeven = endsWithSeven(number);
-        return String.format("\tbuzz: %b%n", isDivisibleBySeven || endsWithSeven);
-    }
-
-    private boolean isDivisibleBySeven(long number){
-        Result<Boolean> result = controller.isDivisibleBySeven(number);
-        if(!result.isSuccess()) {
-            throw new RuntimeException(result.getErrorMessage());
-        }
-        return result.getValue();
-    }
-
-    private boolean endsWithSeven(long number){
-        Result<Boolean> result = controller.endsWithSeven(number);
+    private GameResultDto revealAmazingNumbers(Long number){
+        Result<GameResultDto> result = controller.revealAmazingNumbers(number);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }
         return result.getValue();
     }
 
-    private String checkDuckNumber(long number){
-        Result<Boolean> result = controller.isDuckNumber(number);
-        if(!result.isSuccess()){
-            throw new RuntimeException(result.getErrorMessage());
-        }
-        return String.format("\tduck: %b%n", result.getValue());
-    }
-
-    private String checkPalindromicNumber(long number){
-        Result<Boolean> result = controller.isPalindromic(number);
-        if(!result.isSuccess()){
-            throw new RuntimeException(result.getErrorMessage());
-        }
-        return String.format("\tpalindromic: %b", result.getValue());
-    }
 }
