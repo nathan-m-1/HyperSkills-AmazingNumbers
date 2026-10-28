@@ -2,6 +2,9 @@ package numbers.controller;
 
 import numbers.model.GameResult;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public record GameResultDto(
         boolean isBuzz,
         boolean isDuck,
@@ -20,5 +23,16 @@ public record GameResultDto(
                 result.isEven(),
                 result.isOdd()
         );
+    }
+
+    public List<String> trueProperties(){
+        List<String> properties = new ArrayList<>();
+        if(isBuzz) {properties.add("buzz");}
+        if(isDuck) {properties.add("duck");}
+        if(isPalindromic) {properties.add("palindromic");}
+        if(isGapful) {properties.add("gapful");}
+        if(isEven) {properties.add("even");}
+        if(isOdd) {properties.add("odd");}
+        return properties;
     }
 }

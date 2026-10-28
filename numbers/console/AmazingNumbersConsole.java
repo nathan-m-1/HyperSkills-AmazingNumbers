@@ -29,36 +29,50 @@ public class AmazingNumbersConsole {
             }
 
             if(numbers.length == 1){
-                try {
-                    GameResultDto result = revealAmazingNumbers(numbers[0]);
-                    String properties = String.format(Locale.US, """
-                            Properties of %,d
-                            buzz: %s
-                            duck: %s
-                            palindromic: %s
-                            gapful: %s
-                            even: %s
-                            odd: %s
-                           """,
-                            numbers[0],
-                            result.isBuzz(),
-                            result.isDuck(),
-                            result.isPalindromic(),
-                            result.isGapful(),
-                            result.isEven(),
-                            result.isOdd()
-                    );
-                    System.out.println(properties);
-                } catch(RuntimeException e){
-                    System.out.printf("%n%s%n", e.getMessage());
-                }
+                printResultForOneNumber(numbers);
             }
 
+            if(numbers.length == 2){
+                printResultForRangeNumbers(numbers);
+            }
 
             numbers = showPromptAndReadOption();
         }
 
         System.out.printf("%nGoodbye!");
+    }
+
+    private void printResultForOneNumber(Long[] numbers) {
+        try {
+            GameResultDto result = revealAmazingNumbers(numbers[0]);
+            String properties = String.format(Locale.US, """
+                    Properties of %,d
+                    buzz: %s
+                    duck: %s
+                    palindromic: %s
+                    gapful: %s
+                    even: %s
+                    odd: %s
+                   """,
+                    numbers[0],
+                    result.isBuzz(),
+                    result.isDuck(),
+                    result.isPalindromic(),
+                    result.isGapful(),
+                    result.isEven(),
+                    result.isOdd()
+            );
+            System.out.println(properties);
+        } catch(RuntimeException e){
+            System.out.printf("%n%s%n", e.getMessage());
+        }
+    }
+
+    private void printResultForRangeNumbers(Long[] numbers) {
+        for(int i = 0; i < Math.abs(numbers[0] - numbers[1]); i++){
+            GameResultDto result = revealAmazingNumbers(numbers[0] + i);
+            System.out.printf(Locale.US,"%,d is %s%n", numbers[0] + i, String.join(", ", result.trueProperties()));
+        }
     }
 
     private static void showMenu() {
