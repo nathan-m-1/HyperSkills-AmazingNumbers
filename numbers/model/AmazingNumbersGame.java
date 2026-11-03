@@ -9,7 +9,8 @@ public class AmazingNumbersGame {
                 isPalindromic(number),
                 isGapful(number),
                 isEven(number),
-                isOdd(number)
+                isOdd(number),
+                isSpy(number)
         );
     }
 
@@ -53,6 +54,21 @@ public class AmazingNumbersGame {
         char lastDigit = numberString.charAt(numberString.length() -1);
         int divisor = Integer.parseInt("" + firstDigit + lastDigit);
         return (number % divisor) == 0;
+    }
+
+    public boolean isSpy(long number){
+
+        long sum = String.valueOf(number)
+                .chars()
+                .map(Character::getNumericValue)
+                .sum();
+
+        long multi = String.valueOf(number)
+                .chars()
+                .map(Character::getNumericValue)
+                .reduce(1, (a,b) -> a * b);
+
+        return sum == multi;
     }
 
     private void validateNaturalNumber(long number){

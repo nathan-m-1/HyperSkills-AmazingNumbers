@@ -6,6 +6,7 @@ public record GameResult(
         boolean isPalindromic,
         boolean isGapful,
         boolean isEven,
-        boolean isOdd
+        boolean isOdd,
+        boolean isSpy
 ) {
 }

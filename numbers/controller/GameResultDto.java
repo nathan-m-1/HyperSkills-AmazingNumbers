@@ -11,7 +11,8 @@ public record GameResultDto(
         boolean isPalindromic,
         boolean isGapful,
         boolean isEven,
-        boolean isOdd
+        boolean isOdd,
+        boolean isSpy
 ) {
 
     public static GameResultDto fromDomain(GameResult result){
@@ -21,7 +22,8 @@ public record GameResultDto(
                 result.isPalindromic(),
                 result.isGapful(),
                 result.isEven(),
-                result.isOdd()
+                result.isOdd(),
+                result.isSpy()
         );
     }
 
@@ -33,6 +35,7 @@ public record GameResultDto(
         if(isGapful) {properties.add("gapful");}
         if(isEven) {properties.add("even");}
         if(isOdd) {properties.add("odd");}
+        if(isSpy) {properties.add("spy");}
         return properties;
     }
 }
