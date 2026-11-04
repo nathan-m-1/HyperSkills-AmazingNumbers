@@ -22,28 +22,28 @@ public class AmazingNumbersConsole {
 
         System.out.printf("%nWelcome to Amazing Numbers!%n");
         showMenu();
-        Long[] numbers = {};
+        Params params = new Params(-1L, null, null);
 
-        while(numbers.length == 0 || numbers[0] != 0){
+        while(params.number() != 0){
 
             try{
-                numbers = showPromptAndReadOption();
+                params = showPromptAndReadOption();
 
-                if(numbers.length == 0){
+                if(params == null){
                     showMenu();
                     continue;
                 }
 
-                if(numbers.length == 1 && numbers[0] == 0) {
+                if(params.number() == 0) {
                     continue;
                 }
 
-                if(numbers.length == 1){
-                    printResultForOneNumber(numbers);
-                }
-
-                if(numbers.length == 2){
-                    printResultForRangeNumbers(numbers);
+                if(params.number() == 1){
+                    printResultForOneNumber(params);
+                } else if(params.number() == 2){
+                    printResultForRangeNumbers(params);
+                } else if(params.number() == 3){
+                    printResultForRangeAndProperty(params);
                 }
 
             } catch(Exception e) {
@@ -55,30 +55,33 @@ public class AmazingNumbersConsole {
         System.out.printf("%nGoodbye!%n");
     }
 
-    private void printResultForOneNumber(Long[] numbers) {
+    private void printResultForOneNumber(Params params) {
         try {
-            GameResultDto result = revealAmazingNumbers(numbers[0]);
-            output.printTrueProperties(numbers[0], result);
+            GameResultDto result = revealAmazingNumbers(params.number());
+            output.printTrueProperties(params.number(), result);
         } catch(RuntimeException e){
             System.out.printf("%n%s%n", e.getMessage());
         }
     }
 
-    private void printResultForRangeNumbers(Long[] numbers) {
+    private void printResultForRangeNumbers(Params params) {
         System.out.println();
-        for(int i = 0; i < numbers[1]; i++){
-            GameResultDto result = revealAmazingNumbers(numbers[0] + i);
-            System.out.printf(Locale.US,"%,d is %s%n", numbers[0] + i, String.join(", ", result.trueProperties()));
+        for(int i = 0; i < params.range(); i++){
+            GameResultDto result = revealAmazingNumbers(params.number() + i);
+            System.out.printf(Locale.US,"%,d is %s%n", params.number() + i, String.join(", ", result.trueProperties()));
         }
+    }
+
+    private void printResultForRangeAndProperty(Params params) {
     }
 
     private void showMenu() {
         output.printMenu();
     }
 
-    private Long[] showPromptAndReadOption() {
+    private Params showPromptAndReadOption() {
         System.out.printf("%nEnter a request: ");
-        return input.readNumbers();
+        return input.readData();
     }
 
     private GameResultDto revealAmazingNumbers(Long number){

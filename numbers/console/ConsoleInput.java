@@ -18,27 +18,51 @@ public class ConsoleInput {
         }
     }
 
-    public Long[] readNumbers(){
+    public Params readData(){
+        Long number = null;
+        Integer range = null;
+        Properties property = null;
+
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
-            return new Long[0];
+            return null;
         }
 
-        String[] numbers = input.split("\\s+");
-        Long[] result = new Long[numbers.length];
+        String[] data = input.split("\\s+");
 
-        for(int i = 0; i < numbers.length; i++){
+        if(data.length == 1){
             try{
-                result[i] = Long.parseLong(numbers[i]);
-                if(result[i] < 0){
+                number = Long.parseLong(data[0]);
+                if(number < 0){
                     throw new NumberFormatException();
                 }
             }catch(NumberFormatException e){
-                throw new NumberFormatException("The " + (i == 0 ? "first" : "second") + " parameter should be a natural number or zero.");
+                throw new NumberFormatException("The first parameter should be a natural number or zero.");
             }
         }
 
-        return result;
+        if(data.length == 2){
+            try{
+                range = Integer.parseInt(data[1]);
+                if(range < 0){
+                    throw new NumberFormatException();
+                }
+            }catch(NumberFormatException e){
+                throw new NumberFormatException("The second parameter should be a natural number or zero.");
+            }
+        }
+
+        if(data.length == 3){
+            try{
+                property = Properties.valueOf(data[2].toUpperCase());
+            } catch (IllegalArgumentException e){
+                throw new IllegalArgumentException(
+                        String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
+                                data[2].toUpperCase(), Properties.getValues()));
+            }
+        }
+
+        return new Params(number, range, property);
     }
 }
