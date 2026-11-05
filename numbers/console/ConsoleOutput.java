@@ -25,6 +25,7 @@ public class ConsoleOutput {
                     duck: %s
                     palindromic: %s
                     gapful: %s
+                    spy: %s
                     even: %s
                     odd: %s""",
                 number,
@@ -32,6 +33,7 @@ public class ConsoleOutput {
                 result.isDuck(),
                 result.isPalindromic(),
                 result.isGapful(),
+                result.isSpy(),
                 result.isEven(),
                 result.isOdd()
         );
