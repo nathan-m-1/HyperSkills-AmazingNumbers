@@ -38,4 +38,5 @@ public record GameResultDto(
         if(isSpy) {properties.add("spy");}
         return properties;
     }
+
 }

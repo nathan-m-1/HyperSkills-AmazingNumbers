@@ -4,6 +4,7 @@ import numbers.controller.AmazingNumbersController;
 import numbers.controller.GameResultDto;
 import numbers.controller.Result;
 
+import java.util.List;
 import java.util.Locale;
 
 public class AmazingNumbersConsole {
@@ -29,7 +30,7 @@ public class AmazingNumbersConsole {
             try{
                 params = showPromptAndReadOption();
 
-                if(params == null){
+                if(params.number() == -1){
                     showMenu();
                     continue;
                 }
@@ -73,6 +74,14 @@ public class AmazingNumbersConsole {
     }
 
     private void printResultForRangeAndProperty(Params params) {
+        System.out.println();
+        for(int i = 0; i < params.range(); i++){
+            GameResultDto result = revealAmazingNumbers(params.number() + i);
+            List<String> trueProperties = result.trueProperties();
+            if(trueProperties.contains(params.property().name().toLowerCase())){
+                System.out.printf(Locale.US,"%,d is %s%n", params.number() + i, String.join(", ", result.trueProperties()));
+            }
+        }
     }
 
     private void showMenu() {

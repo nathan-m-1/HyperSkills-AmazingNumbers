@@ -26,7 +26,7 @@ public class ConsoleInput {
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
-            return null;
+            return new Params(-1L, null, null);
         }
 
         String[] data = input.split("\\s+");
