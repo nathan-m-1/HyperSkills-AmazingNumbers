@@ -31,7 +31,7 @@ public class ConsoleInput {
 
         String[] data = input.split("\\s+");
 
-        if(data.length == 1){
+        if(data.length >= 1){
             try{
                 number = Long.parseLong(data[0]);
                 if(number < 0){
@@ -42,7 +42,7 @@ public class ConsoleInput {
             }
         }
 
-        if(data.length == 2){
+        if(data.length >= 2){
             try{
                 range = Integer.parseInt(data[1]);
                 if(range < 0){
@@ -53,7 +53,7 @@ public class ConsoleInput {
             }
         }
 
-        if(data.length == 3){
+        if(data.length >= 3){
             try{
                 property = Properties.valueOf(data[2].toUpperCase());
             } catch (IllegalArgumentException e){
