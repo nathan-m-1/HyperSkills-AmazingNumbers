@@ -28,7 +28,7 @@ public class AmazingNumbersConsole {
         while(params.number() != 0){
 
             try{
-                params = showPromptAndReadOption();
+                params = showPromptAndReadData();
 
                 if(params.number() == -1){
                     showMenu();
@@ -39,11 +39,11 @@ public class AmazingNumbersConsole {
                     continue;
                 }
 
-                if(params.number() == 1){
+                if(params.isOnlyOneNumber()){
                     printResultForOneNumber(params);
-                } else if(params.number() == 2){
+                } else if(params.isForRangeNumbers()){
                     printResultForRangeNumbers(params);
-                } else if(params.number() == 3){
+                } else if(params.isForRangeAndProperty()){
                     printResultForRangeAndProperty(params);
                 }
 
@@ -88,7 +88,7 @@ public class AmazingNumbersConsole {
         output.printMenu();
     }
 
-    private Params showPromptAndReadOption() {
+    private Params showPromptAndReadData() {
         System.out.printf("%nEnter a request: ");
         return input.readData();
     }
