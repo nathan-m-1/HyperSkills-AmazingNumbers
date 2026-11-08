@@ -1,16 +1,23 @@
 package numbers.console;
 
-public record Params(Long number, Integer range, Properties property) {
+import java.util.Objects;
+import java.util.stream.Stream;
+
+public record Params(Long number, Integer range, Properties firstProperty, Properties secondProperty) {
 
     public boolean isOnlyOneNumber(){
-        return number != null && range == null && property == null;
+        return number != null && Stream.of(range, firstProperty, secondProperty).allMatch(Objects::isNull);
     }
 
     public boolean isForRangeNumbers(){
-        return number != null && range != null && property == null;
+        return Stream.of(number, range).allMatch(Objects::nonNull) && Stream.of(firstProperty, secondProperty).allMatch(Objects::isNull);
     }
 
     public boolean isForRangeAndProperty(){
-        return number != null && range != null && property != null;
+        return Stream.of(number, range, firstProperty).allMatch(Objects::nonNull) && secondProperty == null;
+    }
+
+    public boolean isForRangeAndTwoProperties(){
+        return Stream.of(number, range, firstProperty, secondProperty).allMatch(Objects::nonNull);
     }
 }

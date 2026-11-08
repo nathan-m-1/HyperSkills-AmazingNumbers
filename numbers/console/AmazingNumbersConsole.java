@@ -45,6 +45,8 @@ public class AmazingNumbersConsole {
                     printResultForRangeNumbers(params);
                 } else if(params.isForRangeAndProperty()){
                     printResultForRangeAndProperty(params);
+                } else if(params.isForRangeAndTwoProperties()){
+
                 }
 
             } catch(Exception e) {
@@ -80,7 +82,7 @@ public class AmazingNumbersConsole {
         while(numbersWithProperty < params.range()){
             GameResultDto result = revealAmazingNumbers(params.number() + index);
             List<String> trueProperties = result.trueProperties();
-            if(trueProperties.contains(params.property().name().toLowerCase())){
+            if(trueProperties.contains(params.firstProperty().name().toLowerCase())){
                 System.out.printf(Locale.US,"%,d is %s%n", params.number() + index, String.join(", ", result.trueProperties()));
                 numbersWithProperty++;
             }

@@ -21,12 +21,13 @@ public class ConsoleInput {
     public Params readData(){
         Long number = null;
         Integer range = null;
-        Properties property = null;
+        Properties firstProperty = null;
+        Properties secondProperty = null;
 
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
-            return new Params(-1L, null, null);
+            return new Params(-1L, null, null, null);
         }
 
         String[] data = input.split("\\s+");
@@ -54,15 +55,25 @@ public class ConsoleInput {
         }
 
         if(data.length >= 3){
-            try{
-                property = Properties.valueOf(data[2].toUpperCase());
-            } catch (IllegalArgumentException e){
-                throw new IllegalArgumentException(
-                        String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
-                                data[2].toUpperCase(), Properties.getValues()));
-            }
+            firstProperty = parseProperty(data, 2);
         }
 
-        return new Params(number, range, property);
+        if(data.length >= 4){
+            secondProperty = parseProperty(data, 3);
+        }
+
+        return new Params(number, range, firstProperty, secondProperty);
+    }
+
+    private static Properties parseProperty(String[] data, int index) {
+        Properties property;
+        try {
+            property = Properties.valueOf(data[index].toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(
+                    String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
+                            data[2].toUpperCase(), Properties.getValues()));
+        }
+        return property;
     }
 }

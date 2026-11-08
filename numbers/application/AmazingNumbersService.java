@@ -32,6 +32,6 @@ public class AmazingNumbersService {
     }
 
     public GameResult revealAmazingNumbers(long number){
-        return game.revealAmazingNumbers(number);
+        return game.amazingNumbers(number);
     }
 }

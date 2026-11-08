@@ -1,12 +1,6 @@
 package numbers.model;
 
-public record GameResult(
-        boolean isBuzz,
-        boolean isDuck,
-        boolean isPalindromic,
-        boolean isGapful,
-        boolean isEven,
-        boolean isOdd,
-        boolean isSpy
-) {
+import java.util.List;
+
+public record GameResult(Long number, List<Property> properties) {
 }

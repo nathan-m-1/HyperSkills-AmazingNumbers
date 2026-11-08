@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.stream.Collectors;
 
 public enum Properties {
-    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD;
+    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD, SUNNY, SQUARE;
 
     public static String getValues(){
         return Arrays.stream(values())

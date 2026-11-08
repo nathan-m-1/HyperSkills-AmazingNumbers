@@ -12,7 +12,9 @@ public record GameResultDto(
         boolean isGapful,
         boolean isEven,
         boolean isOdd,
-        boolean isSpy
+        boolean isSpy,
+        boolean isSunny,
+        boolean isSquare
 ) {
 
     public static GameResultDto fromDomain(GameResult result){
@@ -23,7 +25,9 @@ public record GameResultDto(
                 result.isGapful(),
                 result.isEven(),
                 result.isOdd(),
-                result.isSpy()
+                result.isSpy(),
+                result.isSunny(),
+                result.isSquare()
         );
     }
 
@@ -36,6 +40,8 @@ public record GameResultDto(
         if(isEven) {properties.add("even");}
         if(isOdd) {properties.add("odd");}
         if(isSpy) {properties.add("spy");}
+        if(isSunny) {properties.add("sunny");}
+        if(isSquare) {properties.add("square");}
         return properties;
     }
 

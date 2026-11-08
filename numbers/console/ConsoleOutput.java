@@ -13,6 +13,7 @@ public class ConsoleOutput {
         System.out.printf("\t* the first parameter represents a starting number;%n");
         System.out.printf("\t* the second parameter shows how many consecutive numbers are to be processed;%n");
         System.out.printf("- two natural numbers and a property to search for;%n");
+        System.out.printf("- two natural numbers and two properties to search for;%n");
         System.out.printf("- separate the parameters with one space;%n");
         System.out.printf("- enter 0 to exit.%n");
     }

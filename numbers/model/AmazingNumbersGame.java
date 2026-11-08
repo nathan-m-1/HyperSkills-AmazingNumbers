@@ -1,17 +1,46 @@
 package numbers.model;
 
+import java.util.*;
+
 public class AmazingNumbersGame {
 
-    public GameResult revealAmazingNumbers(long number){
-        return new GameResult(
-                isBuzzNumber(number),
-                isDuckNumber(number),
-                isPalindromic(number),
-                isGapful(number),
-                isEven(number),
-                isOdd(number),
-                isSpy(number)
-        );
+    public GameResult amazingNumbers(long number){
+
+        List<Property> properties = new ArrayList<>();
+        properties.add(new Property(GameProperty.BUZZ, isBuzzNumber(number)));
+        properties.add(new Property(GameProperty.DUCK, isDuckNumber(number)));
+        properties.add(new Property(GameProperty.PALINDROMIC, isPalindromic(number)));
+        properties.add(new Property(GameProperty.GAPFUL, isGapful(number)));
+        properties.add(new Property(GameProperty.EVEN, isEven(number)));
+        properties.add(new Property(GameProperty.ODD, isOdd(number)));
+        properties.add(new Property(GameProperty.SPY, isSpy(number)));
+        properties.add(new Property(GameProperty.SUNNY, isSunny(number)));
+        properties.add(new Property(GameProperty.SQUARE, isSquare(number)));
+
+        return new GameResult(number, properties);
+    }
+
+    public GameResults amazingNumbersWithRange(long number, int range){
+
+        int numbersWithProperty = 0;
+        int index = 0;
+        Map<Long, List<Property>> numbersFiltered = new HashMap<>();
+
+        while(numbersWithProperty < range){
+            long currentNumber = number + index;
+            GameResult result = amazingNumbers(currentNumber);
+            List<Property> properties = result.properties()
+                    .stream()
+                    .filter(Property::value)
+                    .toList();
+            if(!properties.isEmpty()) {
+                numbersFiltered.put(currentNumber, properties);
+                numbersWithProperty++;
+            }
+            index++;
+        }
+
+        return new GameResults(numbersFiltered);
     }
 
     public boolean isEven(long number) {
@@ -46,6 +75,7 @@ public class AmazingNumbersGame {
     }
 
     public boolean isGapful(long number){
+        validateNaturalNumber(number);
         if(number < 100){
             return false;
         }
@@ -57,6 +87,7 @@ public class AmazingNumbersGame {
     }
 
     public boolean isSpy(long number){
+        validateNaturalNumber(number);
 
         long sum = String.valueOf(number)
                 .chars()
@@ -69,6 +100,16 @@ public class AmazingNumbersGame {
                 .reduce(1, (a,b) -> a * b);
 
         return sum == multi;
+    }
+
+    public boolean isSunny(long number){
+        return isSquare(number + 1);
+    }
+
+    public boolean isSquare(long number){
+        validateNaturalNumber(number);
+        double sqrt = Math.sqrt(number);
+        return sqrt % 1 == 0;
     }
 
     private void validateNaturalNumber(long number){
