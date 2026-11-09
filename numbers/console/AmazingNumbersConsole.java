@@ -2,6 +2,7 @@ package numbers.console;
 
 import numbers.controller.AmazingNumbersController;
 import numbers.controller.GameResultDto;
+import numbers.controller.GameResultsDto;
 import numbers.controller.Result;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class AmazingNumbersConsole {
 
         System.out.printf("%nWelcome to Amazing Numbers!%n");
         showMenu();
-        Params params = new Params(-1L, null, null);
+        Params params = new Params(-1L, null, null, null);
 
         while(params.number() != 0){
 
@@ -61,7 +62,7 @@ public class AmazingNumbersConsole {
     private void printResultForOneNumber(Params params) {
         try {
             GameResultDto result = revealAmazingNumbers(params.number());
-            output.printTrueProperties(params.number(), result);
+            output.printTrueProperties(params.number(), result.properties());
         } catch(RuntimeException e){
             System.out.printf("%n%s%n", e.getMessage());
         }
@@ -70,7 +71,7 @@ public class AmazingNumbersConsole {
     private void printResultForRangeNumbers(Params params) {
         System.out.println();
         for(int i = 0; i < params.range(); i++){
-            GameResultDto result = revealAmazingNumbers(params.number() + i);
+            GameResultsDto result = revealAmazingNumbers(params.number(), params.range());
             System.out.printf(Locale.US,"%,d is %s%n", params.number() + i, String.join(", ", result.trueProperties()));
         }
     }
@@ -83,6 +84,7 @@ public class AmazingNumbersConsole {
             GameResultDto result = revealAmazingNumbers(params.number() + index);
             List<String> trueProperties = result.trueProperties();
             if(trueProperties.contains(params.firstProperty().name().toLowerCase())){
+                String trueProperties = result.properties().s
                 System.out.printf(Locale.US,"%,d is %s%n", params.number() + index, String.join(", ", result.trueProperties()));
                 numbersWithProperty++;
             }
@@ -99,8 +101,8 @@ public class AmazingNumbersConsole {
         return input.readData();
     }
 
-    private GameResultDto revealAmazingNumbers(Long number){
-        Result<GameResultDto> result = controller.revealAmazingNumbers(number);
+    private GameResultsDto revealAmazingNumbers(Long number, int range){
+        Result<GameResultsDto> result = controller.amazingNumbersWithRange(number, range);
         if(!result.isSuccess()){
             throw new RuntimeException(result.getErrorMessage());
         }

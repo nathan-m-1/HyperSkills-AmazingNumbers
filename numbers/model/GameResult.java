@@ -1,6 +1,6 @@
 package numbers.model;
 
-import java.util.List;
+import java.util.Map;
 
-public record GameResult(Long number, List<Property> properties) {
+public record GameResult(Long number, Map<GameProperty, Boolean>  properties) {
 }

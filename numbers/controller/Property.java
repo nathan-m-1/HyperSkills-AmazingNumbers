@@ -1,9 +1,9 @@
-package numbers.console;
+package numbers.controller;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-public enum Properties {
+public enum Property {
     BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD, SUNNY, SQUARE;
 
     public static String getValues(){

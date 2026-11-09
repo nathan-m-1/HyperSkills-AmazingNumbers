@@ -1,8 +1,10 @@
 package numbers.console;
 
 import numbers.controller.GameResultDto;
+import numbers.controller.Property;
 
 import java.util.Locale;
+import java.util.Map;
 
 public class ConsoleOutput {
 
@@ -18,7 +20,7 @@ public class ConsoleOutput {
         System.out.printf("- enter 0 to exit.%n");
     }
 
-    public void printTrueProperties(Long number, GameResultDto result){
+    public void printTrueProperties(Long number, Map<Property, Boolean> props){
         String properties = String.format(Locale.US, """
                     
                     Properties of %,d
@@ -30,13 +32,13 @@ public class ConsoleOutput {
                     even: %s
                     odd: %s""",
                 number,
-                result.isBuzz(),
-                result.isDuck(),
-                result.isPalindromic(),
-                result.isGapful(),
-                result.isSpy(),
-                result.isEven(),
-                result.isOdd()
+                props.get(Property.BUZZ),
+                props.get(Property.DUCK),
+                props.get(Property.PALINDROMIC),
+                props.get(Property.GAPFUL),
+                props.get(Property.SPY),
+                props.get(Property.EVEN),
+                props.get(Property.ODD)
         );
         System.out.println(properties);
     }

@@ -5,34 +5,18 @@ import java.util.*;
 public class AmazingNumbersGame {
 
     public GameResult amazingNumbers(long number){
-
-        List<Property> properties = new ArrayList<>();
-        properties.add(new Property(GameProperty.BUZZ, isBuzzNumber(number)));
-        properties.add(new Property(GameProperty.DUCK, isDuckNumber(number)));
-        properties.add(new Property(GameProperty.PALINDROMIC, isPalindromic(number)));
-        properties.add(new Property(GameProperty.GAPFUL, isGapful(number)));
-        properties.add(new Property(GameProperty.EVEN, isEven(number)));
-        properties.add(new Property(GameProperty.ODD, isOdd(number)));
-        properties.add(new Property(GameProperty.SPY, isSpy(number)));
-        properties.add(new Property(GameProperty.SUNNY, isSunny(number)));
-        properties.add(new Property(GameProperty.SQUARE, isSquare(number)));
-
-        return new GameResult(number, properties);
+        return new GameResult(number, verifyProperties(number));
     }
 
     public GameResults amazingNumbersWithRange(long number, int range){
 
         int numbersWithProperty = 0;
         int index = 0;
-        Map<Long, List<Property>> numbersFiltered = new HashMap<>();
+        Map<Long, List<GameProperty>> numbersFiltered = new HashMap<>();
 
         while(numbersWithProperty < range){
             long currentNumber = number + index;
-            GameResult result = amazingNumbers(currentNumber);
-            List<Property> properties = result.properties()
-                    .stream()
-                    .filter(Property::value)
-                    .toList();
+            List<GameProperty> properties = getTrueProperties(currentNumber);
             if(!properties.isEmpty()) {
                 numbersFiltered.put(currentNumber, properties);
                 numbersWithProperty++;
@@ -41,6 +25,32 @@ public class AmazingNumbersGame {
         }
 
         return new GameResults(numbersFiltered);
+    }
+
+    public GameResults amazingNumbersWithRangeAndProperties(long number, int range, List<GameProperty> propFilter){
+
+        int numbersWithProperty = 0;
+        int index = 0;
+        Map<Long, List<GameProperty>> numbersFiltered = new HashMap<>();
+
+        while(numbersWithProperty < range){
+            long currentNumber = number + index;
+            List<GameProperty> trueProperties = getTrueProperties(currentNumber);
+            List<GameProperty> filteredTrueProperties = getFilteredProperties(trueProperties, propFilter);
+            if(!filteredTrueProperties.isEmpty()) {
+                numbersFiltered.put(currentNumber, filteredTrueProperties);
+                numbersWithProperty++;
+            }
+            index++;
+        }
+
+        return new GameResults(numbersFiltered);
+    }
+
+    private static List<GameProperty> getFilteredProperties(List<GameProperty> properties, List<GameProperty> propFilter) {
+        return properties.stream()
+                .filter(propFilter::contains)
+                .toList();
     }
 
     public boolean isEven(long number) {
@@ -120,5 +130,26 @@ public class AmazingNumbersGame {
 
     private boolean isBuzzNumber(long number){
         return isDivisibleBySeven(number) || endsWithSeven(number);
+    }
+
+    private Map<GameProperty, Boolean> verifyProperties(long number) {
+        return Map.of(
+            GameProperty.BUZZ, isBuzzNumber(number),
+            GameProperty.DUCK, isDuckNumber(number),
+            GameProperty.PALINDROMIC, isPalindromic(number),
+            GameProperty.GAPFUL, isGapful(number),
+            GameProperty.EVEN, isEven(number),
+            GameProperty.ODD, isOdd(number),
+            GameProperty.SPY, isSpy(number),
+            GameProperty.SUNNY, isSunny(number),
+            GameProperty.SQUARE, isSquare(number)
+        );
+    }
+
+    private List<GameProperty> getTrueProperties(long currentNumber) {
+        return verifyProperties(currentNumber).entrySet().stream()
+                .filter(Map.Entry::getValue)
+                .map(Map.Entry::getKey)
+                .toList();
     }
 }

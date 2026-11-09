@@ -1,5 +1,7 @@
 package numbers.console;
 
+import numbers.controller.Property;
+
 import java.util.Scanner;
 
 public class ConsoleInput {
@@ -21,8 +23,8 @@ public class ConsoleInput {
     public Params readData(){
         Long number = null;
         Integer range = null;
-        Properties firstProperty = null;
-        Properties secondProperty = null;
+        Property firstProperty = null;
+        Property secondProperty = null;
 
         String input = scanner.nextLine().trim();
 
@@ -65,14 +67,14 @@ public class ConsoleInput {
         return new Params(number, range, firstProperty, secondProperty);
     }
 
-    private static Properties parseProperty(String[] data, int index) {
-        Properties property;
+    private static Property parseProperty(String[] data, int index) {
+        Property property;
         try {
-            property = Properties.valueOf(data[index].toUpperCase());
+            property = Property.valueOf(data[index].toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(
                     String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
-                            data[2].toUpperCase(), Properties.getValues()));
+                            data[2].toUpperCase(), Property.getValues()));
         }
         return property;
     }

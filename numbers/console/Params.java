@@ -1,9 +1,11 @@
 package numbers.console;
 
+import numbers.controller.Property;
+
 import java.util.Objects;
 import java.util.stream.Stream;
 
-public record Params(Long number, Integer range, Properties firstProperty, Properties secondProperty) {
+public record Params(Long number, Integer range, Property firstProperty, Property secondProperty) {
 
     public boolean isOnlyOneNumber(){
         return number != null && Stream.of(range, firstProperty, secondProperty).allMatch(Objects::isNull);
