@@ -1,10 +1,13 @@
 package numbers.console;
 
 import numbers.controller.GameResultDto;
+import numbers.controller.GameResultsDto;
 import numbers.controller.Property;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ConsoleOutput {
 
@@ -41,5 +44,14 @@ public class ConsoleOutput {
                 props.get(Property.ODD)
         );
         System.out.println(properties);
+    }
+    
+    public void printNumberProperties(GameResultsDto result ){
+        for(Map.Entry<Long, List<Property>> entry: result.numbers().entrySet()){
+            String properties = entry.getValue().stream()
+                    .map(Property::name)
+                    .collect(Collectors.joining(", "));
+            System.out.printf(Locale.US,"%,d is %s%n", entry.getKey(), String.join(", ", properties));
+        }
     }
 }

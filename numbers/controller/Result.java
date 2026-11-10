@@ -26,6 +26,14 @@ public final class Result<T> {
         );
     }
 
+    public T orElseThrow(){
+        if(errorCode != null){
+            throw new RuntimeException(errorMessage);
+        }
+
+        return value;
+    }
+
     public boolean isSuccess(){
         return errorCode == null;
     }

@@ -2,6 +2,8 @@ package numbers.console;
 
 import numbers.controller.Property;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleInput {
@@ -23,8 +25,7 @@ public class ConsoleInput {
     public Params readData(){
         Long number = null;
         Integer range = null;
-        Property firstProperty = null;
-        Property secondProperty = null;
+        List<Property> properties = new ArrayList<>();
 
         String input = scanner.nextLine().trim();
 
@@ -57,25 +58,23 @@ public class ConsoleInput {
         }
 
         if(data.length >= 3){
-            firstProperty = parseProperty(data, 2);
+            properties.add(parseProperty(data, 2));
         }
 
         if(data.length >= 4){
-            secondProperty = parseProperty(data, 3);
+            properties.add(parseProperty(data, 3));
         }
 
-        return new Params(number, range, firstProperty, secondProperty);
+        return new Params(number, range, properties);
     }
 
     private static Property parseProperty(String[] data, int index) {
-        Property property;
         try {
-            property = Property.valueOf(data[index].toUpperCase());
+            return Property.valueOf(data[index].toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(
                     String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
                             data[2].toUpperCase(), Property.getValues()));
         }
-        return property;
     }
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public record GameResultDto(Long number, Map<Property, Boolean> properties) {
+public record  GameResultDto(Long number, Map<Property, Boolean> properties) {
 
     public static GameResultDto fromDomain(GameResult result){
         return new GameResultDto(
