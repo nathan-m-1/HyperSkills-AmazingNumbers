@@ -32,6 +32,8 @@ public class ConsoleOutput {
                     palindromic: %s
                     gapful: %s
                     spy: %s
+                    square: %s
+                    sunny: %s
                     even: %s
                     odd: %s""",
                 number,
@@ -40,12 +42,14 @@ public class ConsoleOutput {
                 props.get(Property.PALINDROMIC),
                 props.get(Property.GAPFUL),
                 props.get(Property.SPY),
+                props.get(Property.SQUARE),
+                props.get(Property.SUNNY),
                 props.get(Property.EVEN),
                 props.get(Property.ODD)
         );
         System.out.println(properties);
     }
-    
+
     public void printNumberProperties(GameResultsDto result ){
         for(Map.Entry<Long, List<Property>> entry: result.numbers().entrySet()){
             String properties = entry.getValue().stream()

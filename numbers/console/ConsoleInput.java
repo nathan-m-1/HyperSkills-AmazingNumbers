@@ -14,14 +14,6 @@ public class ConsoleInput {
         this.scanner = new Scanner(System.in);
     }
 
-    public long readIntInput(){
-        try {
-            return Long.parseLong(scanner.nextLine());
-        } catch(NumberFormatException e) {
-            throw new NumberFormatException("The first parameter should be a natural number or zero.");
-        }
-    }
-
     public Params readData(){
         Long number = null;
         Integer range = null;
@@ -30,7 +22,7 @@ public class ConsoleInput {
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
-            return new Params(-1L, null, null, null);
+            return new Params(-1L, null, null);
         }
 
         String[] data = input.split("\\s+");
