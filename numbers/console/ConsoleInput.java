@@ -49,12 +49,24 @@ public class ConsoleInput {
             }
         }
 
+        List<String> wrongProperties = new ArrayList<>();
+
+        while(){
+
+        }
+
         if(data.length >= 3){
             properties.add(parseProperty(data, 2));
         }
 
         if(data.length >= 4){
             properties.add(parseProperty(data, 3));
+        }
+
+        if(!wrongProperties.isEmpty()){
+            throw new IllegalArgumentException(
+                    String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
+                            data[2].toUpperCase(), Property.getValues()));
         }
 
         return new Params(number, range, properties);

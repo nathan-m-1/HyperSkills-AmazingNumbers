@@ -54,8 +54,9 @@ public class ConsoleOutput {
         for(Map.Entry<Long, List<Property>> entry: result.numbers().entrySet()){
             String properties = entry.getValue().stream()
                     .map(Property::name)
+                    .map(String::toLowerCase)
                     .collect(Collectors.joining(", "));
-            System.out.printf(Locale.US,"%,d is %s%n", entry.getKey(), String.join(", ", properties));
+            System.out.printf(Locale.US,"\t%,d is %s%n", entry.getKey(), String.join(", ", properties));
         }
     }
 }

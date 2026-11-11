@@ -12,7 +12,7 @@ public class AmazingNumbersGame {
 
         int numbersWithProperty = 0;
         int index = 0;
-        Map<Long, List<GameProperty>> numbersFiltered = new HashMap<>();
+        Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
         while(numbersWithProperty < range){
             long currentNumber = number + index;
@@ -31,14 +31,14 @@ public class AmazingNumbersGame {
 
         int numbersWithProperty = 0;
         int index = 0;
-        Map<Long, List<GameProperty>> numbersFiltered = new HashMap<>();
+        Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
         while(numbersWithProperty < range){
             long currentNumber = number + index;
             List<GameProperty> trueProperties = getTrueProperties(currentNumber);
-            List<GameProperty> filteredTrueProperties = getFilteredProperties(trueProperties, propFilter);
-            if(!filteredTrueProperties.isEmpty()) {
-                numbersFiltered.put(currentNumber, filteredTrueProperties);
+            boolean areRequestedProperties = checkRequestedProperties(trueProperties, propFilter);
+            if(areRequestedProperties) {
+                numbersFiltered.put(currentNumber, trueProperties);
                 numbersWithProperty++;
             }
             index++;
@@ -47,10 +47,8 @@ public class AmazingNumbersGame {
         return new GameResults(numbersFiltered);
     }
 
-    private static List<GameProperty> getFilteredProperties(List<GameProperty> properties, List<GameProperty> propFilter) {
-        return properties.stream()
-                .filter(propFilter::contains)
-                .toList();
+    private static boolean checkRequestedProperties(List<GameProperty> properties, List<GameProperty> propFilter) {
+        return new HashSet<>(properties).containsAll(propFilter);
     }
 
     public boolean isEven(long number) {
@@ -133,17 +131,17 @@ public class AmazingNumbersGame {
     }
 
     private Map<GameProperty, Boolean> verifyProperties(long number) {
-        return Map.of(
-            GameProperty.BUZZ, isBuzzNumber(number),
-            GameProperty.DUCK, isDuckNumber(number),
-            GameProperty.PALINDROMIC, isPalindromic(number),
-            GameProperty.GAPFUL, isGapful(number),
-            GameProperty.EVEN, isEven(number),
-            GameProperty.ODD, isOdd(number),
-            GameProperty.SPY, isSpy(number),
-            GameProperty.SUNNY, isSunny(number),
-            GameProperty.SQUARE, isSquare(number)
-        );
+        Map<GameProperty, Boolean> properties = new LinkedHashMap<>();
+        properties.put(GameProperty.BUZZ, isBuzzNumber(number));
+        properties.put(GameProperty.DUCK, isDuckNumber(number));
+        properties.put(GameProperty.PALINDROMIC, isPalindromic(number));
+        properties.put(GameProperty.GAPFUL, isGapful(number));
+        properties.put(GameProperty.SPY, isSpy(number));
+        properties.put(GameProperty.SQUARE, isSquare(number));
+        properties.put(GameProperty.SUNNY, isSunny(number));
+        properties.put(GameProperty.EVEN, isEven(number));
+        properties.put(GameProperty.ODD, isOdd(number));
+        return properties;
     }
 
     private List<GameProperty> getTrueProperties(long currentNumber) {

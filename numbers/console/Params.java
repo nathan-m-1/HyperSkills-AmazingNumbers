@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 public record Params(Long number, Integer range, List<Property> properties) {
 
     public boolean isOnlyOneNumber(){
-        return number != null && properties.stream().allMatch(Objects::isNull);
+        return number != null && range == null && properties.stream().allMatch(Objects::isNull);
     }
 
     public boolean isForRangeNumbers(){
