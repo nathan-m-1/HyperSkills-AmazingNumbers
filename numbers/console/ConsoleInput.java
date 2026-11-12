@@ -15,10 +15,6 @@ public class ConsoleInput {
     }
 
     public Params readData(){
-        Long number = null;
-        Integer range = null;
-        List<Property> properties = new ArrayList<>();
-
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
@@ -27,6 +23,15 @@ public class ConsoleInput {
 
         String[] data = input.split("\\s+");
 
+        Long number = readNumber(data);
+        Integer range = readRange(data);
+        List<Property> properties  = readProperties(data);
+
+        return new Params(number, range, properties);
+    }
+
+    private Long readNumber(String[] data) {
+        long number = 0L;
         if(data.length >= 1){
             try{
                 number = Long.parseLong(data[0]);
@@ -37,7 +42,11 @@ public class ConsoleInput {
                 throw new NumberFormatException("The first parameter should be a natural number or zero.");
             }
         }
+        return number;
+    }
 
+    private Integer readRange(String[] data) {
+        int range = 0;
         if(data.length >= 2){
             try{
                 range = Integer.parseInt(data[1]);
@@ -48,37 +57,36 @@ public class ConsoleInput {
                 throw new NumberFormatException("The second parameter should be a natural number or zero.");
             }
         }
+        return range;
+    }
 
+    private List<Property> readProperties(String[] data) {
+        List<Property> properties = new ArrayList<>();
         List<String> wrongProperties = new ArrayList<>();
 
-        while(){
-
-        }
-
-        if(data.length >= 3){
-            properties.add(parseProperty(data, 2));
-        }
-
-        if(data.length >= 4){
-            properties.add(parseProperty(data, 3));
+        for(int i = 2; i < data.length; i++){
+            Property prop = parseProperty(data, i);
+            if (prop != null){
+                properties.add(prop);
+            } else {
+                wrongProperties.add(data[i]);
+            }
         }
 
         if(!wrongProperties.isEmpty()){
             throw new IllegalArgumentException(
                     String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
-                            data[2].toUpperCase(), Property.getValues()));
+                            String.join(", ", wrongProperties), Property.getValues()));
         }
 
-        return new Params(number, range, properties);
+        return properties;
     }
 
     private static Property parseProperty(String[] data, int index) {
         try {
             return Property.valueOf(data[index].toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(
-                    String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
-                            data[2].toUpperCase(), Property.getValues()));
+            return null;
         }
     }
 }

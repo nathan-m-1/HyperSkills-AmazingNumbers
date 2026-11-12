@@ -2,6 +2,7 @@ package numbers.controller;
 
 import numbers.application.AmazingNumbersService;
 import numbers.model.GameProperty;
+import numbers.model.InvalidPropertiesException;
 import numbers.model.NotNaturalNumberException;
 
 import java.util.List;
@@ -54,6 +55,8 @@ public class AmazingNumbersController {
         try{
             return Result.ok(action.get());
         } catch(NotNaturalNumberException e){
+            return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
+        } catch(InvalidPropertiesException e) {
             return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
         } catch(Exception e){
             System.err.println("An unexpected error occurred:");

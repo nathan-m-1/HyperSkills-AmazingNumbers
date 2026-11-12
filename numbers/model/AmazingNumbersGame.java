@@ -29,6 +29,10 @@ public class AmazingNumbersGame {
 
     public GameResults amazingNumbersWithRangeAndProperties(long number, int range, List<GameProperty> propFilter){
 
+        if(GameProperty.areInvalidPairs(propFilter)){
+            throw new InvalidPropertiesException();
+        }
+
         int numbersWithProperty = 0;
         int index = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
