@@ -1,6 +1,7 @@
 package numbers.model;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class AmazingNumbersGame {
 
@@ -30,7 +31,10 @@ public class AmazingNumbersGame {
     public GameResults amazingNumbersWithRangeAndProperties(long number, int range, List<GameProperty> propFilter){
 
         if(GameProperty.areInvalidPairs(propFilter)){
-            throw new InvalidPropertiesException();
+            String nameProps = propFilter.stream()
+                    .map(Enum::name)
+                    .collect(Collectors.joining(", "));
+            throw new InvalidPropertiesException(nameProps);
         }
 
         int numbersWithProperty = 0;

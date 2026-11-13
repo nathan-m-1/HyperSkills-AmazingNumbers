@@ -57,7 +57,7 @@ public class AmazingNumbersController {
         } catch(NotNaturalNumberException e){
             return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
         } catch(InvalidPropertiesException e) {
-            return Result.fail(ErrorCode.NOT_NATURAL_NUMBER, ErrorCode.NOT_NATURAL_NUMBER.getMessage());
+            return Result.fail(ErrorCode.NOT_VALID_PROPERTIES, ErrorCode.NOT_VALID_PROPERTIES.format(e.getMessage()));
         } catch(Exception e){
             System.err.println("An unexpected error occurred:");
             e.printStackTrace(System.err);

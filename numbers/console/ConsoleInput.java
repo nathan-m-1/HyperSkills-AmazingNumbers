@@ -31,36 +31,47 @@ public class ConsoleInput {
     }
 
     private Long readNumber(String[] data) {
+
+        if(data.length < 1){
+            return null;
+        }
+
         long number = 0L;
-        if(data.length >= 1){
-            try{
-                number = Long.parseLong(data[0]);
-                if(number < 0){
-                    throw new NumberFormatException();
-                }
-            }catch(NumberFormatException e){
-                throw new NumberFormatException("The first parameter should be a natural number or zero.");
+        try{
+            number = Long.parseLong(data[0]);
+            if(number < 0){
+                throw new NumberFormatException();
             }
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("The first parameter should be a natural number or zero.");
         }
         return number;
     }
 
     private Integer readRange(String[] data) {
+
+        if(data.length < 2){
+            return null;
+        }
+
         int range = 0;
-        if(data.length >= 2){
-            try{
-                range = Integer.parseInt(data[1]);
-                if(range < 0){
-                    throw new NumberFormatException();
-                }
-            }catch(NumberFormatException e){
-                throw new NumberFormatException("The second parameter should be a natural number or zero.");
+        try{
+            range = Integer.parseInt(data[1]);
+            if(range < 0){
+                throw new NumberFormatException();
             }
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("The second parameter should be a natural number or zero.");
         }
         return range;
     }
 
     private List<Property> readProperties(String[] data) {
+
+        if(data.length < 3){
+            return null;
+        }
+
         List<Property> properties = new ArrayList<>();
         List<String> wrongProperties = new ArrayList<>();
 
