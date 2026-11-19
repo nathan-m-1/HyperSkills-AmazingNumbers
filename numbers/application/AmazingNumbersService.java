@@ -15,26 +15,6 @@ public class AmazingNumbersService {
         this.game = game;
     }
 
-    public boolean isEven(long number){
-        return game.isEven(number);
-    }
-
-    public boolean isDivisibleBySeven(long number){
-        return game.isDivisibleBySeven(number);
-    }
-
-    public boolean endsWithSeven(long number){
-        return game.endsWithSeven(number);
-    }
-
-    public boolean isDuckNumber(long number){
-        return game.isDuckNumber(number);
-    }
-
-    public boolean isPalindromic(long number){
-        return game.isPalindromic(number);
-    }
-
     public GameResult amazingNumbers(long number){
         return game.amazingNumbers(number);
     }

@@ -128,14 +128,32 @@ public class AmazingNumbersGame {
         return sqrt % 1 == 0;
     }
 
+    public boolean isBuzzNumber(long number){
+        return isDivisibleBySeven(number) || endsWithSeven(number);
+    }
+
+    public boolean isJumping(long number){
+        validateNaturalNumber(number);
+        int[] digits = String.valueOf(number)
+                .chars()
+                .map(Character::getNumericValue)
+                .toArray();
+
+        for(int i = 0; i < digits.length - 1; i++){
+            int first = digits[i];
+            int second = digits[i + 1];
+            if(Math.abs(first - second) != 1){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void validateNaturalNumber(long number){
         if(number <= 0){
             throw new NotNaturalNumberException();
         }
-    }
-
-    private boolean isBuzzNumber(long number){
-        return isDivisibleBySeven(number) || endsWithSeven(number);
     }
 
     private Map<GameProperty, Boolean> verifyProperties(long number) {
@@ -147,6 +165,7 @@ public class AmazingNumbersGame {
         properties.put(GameProperty.SPY, isSpy(number));
         properties.put(GameProperty.SQUARE, isSquare(number));
         properties.put(GameProperty.SUNNY, isSunny(number));
+        properties.put(GameProperty.JUMPING, isJumping(number));
         properties.put(GameProperty.EVEN, isEven(number));
         properties.put(GameProperty.ODD, isOdd(number));
         return properties;

@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public enum GameProperty {
-    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD, SUNNY, SQUARE;
+    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD, SUNNY, SQUARE, JUMPING;
 
     private static final Set<Set<GameProperty>> INVALID_PAIRS = Set.of(
             EnumSet.of(EVEN, ODD),
