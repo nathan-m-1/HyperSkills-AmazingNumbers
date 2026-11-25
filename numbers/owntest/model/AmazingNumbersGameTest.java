@@ -12,7 +12,7 @@ public class AmazingNumbersGameTest {
     private static int passed;
     private static int failed;
 
-     void main2(String[] args) {
+     public static void main(String[] args) {
 
         System.out.printf("%n************ Running Test ***********%n");
 
@@ -168,35 +168,5 @@ public class AmazingNumbersGameTest {
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
-    }
-
-    public static void main(String[] args){
-
-        long number = 1234567890;
-        List<GameProperty> propFilter = List.of(GameProperty.JUMPING);
-
-        int numbersWithProperty = 0;
-        int index = 0;
-//        Palindromic game = new Palindromic();
-        AmazingNumbersGame game = new AmazingNumbersGame();
-
-        long inicio = System.nanoTime();
-        long process = 0;
-        while(process < 870000000){
-            long currentNumber = number + index;
-            boolean result = game.isJumping(currentNumber);
-            if(result) {
-                numbersWithProperty++;
-            }
-            index++;
-            process++;
-            if(process % 4000000 == 0){
-                System.out.printf("numero-actual: %,d, num-procesados: %,d, number-with-property: %d %n", currentNumber ,process, numbersWithProperty);
-            }
-        }
-
-        Duration total = Duration.ofNanos(System.nanoTime() - inicio);
-        System.out.printf("Termino en %d min %d s %d ms%n", total.toMinutes(), total.toSecondsPart(), total.toMillisPart());
-        System.out.println(numbersWithProperty);
     }
 }
