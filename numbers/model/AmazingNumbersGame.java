@@ -43,9 +43,6 @@ public class AmazingNumbersGame {
         int numbersWithProperty = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
-        long inicio = System.nanoTime();
-        long process = 0;
-        System.out.printf("range: %d %n", range);
         while(numbersWithProperty < range){
             int properties = verifyProperties(number);
             boolean hasRequestedProperties = checkRequestedProperties(properties, propFilter);
@@ -54,14 +51,8 @@ public class AmazingNumbersGame {
                 numbersWithProperty++;
             }
             number++;
-            process++;
-            if(process % 10000000 == 0){
-                System.out.printf("numero-actual: %,d, num-procesados: %,d, number-with-property: %d %n", number ,process, numbersWithProperty);
-            }
         }
 
-        Duration total = Duration.ofNanos(System.nanoTime() - inicio);
-        System.out.printf("Termino en %d min %d s %d ms%n", total.toMinutes(), total.toSecondsPart(), total.toMillisPart());
         return new GameResults(numbersFiltered);
     }
 
