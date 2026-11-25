@@ -33,6 +33,7 @@ public class ConsoleOutput {
                     spy: %s
                     square: %s
                     sunny: %s
+                    jumping: %s
                     even: %s
                     odd: %s""",
                 number,
@@ -43,6 +44,7 @@ public class ConsoleOutput {
                 props.get(Property.SPY),
                 props.get(Property.SQUARE),
                 props.get(Property.SUNNY),
+                props.get(Property.JUMPING),
                 props.get(Property.EVEN),
                 props.get(Property.ODD)
         );

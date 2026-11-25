@@ -7,7 +7,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public enum GameProperty {
-    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, EVEN, ODD, SUNNY, SQUARE, JUMPING;
+    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, SQUARE, SUNNY, JUMPING, EVEN, ODD;
+
+    private static final GameProperty[] VALUES = values();
 
     private static final Set<Set<GameProperty>> INVALID_PAIRS = Set.of(
             EnumSet.of(EVEN, ODD),
@@ -25,5 +27,9 @@ public enum GameProperty {
 
         return INVALID_PAIRS.stream()
                 .anyMatch(propertySet::containsAll);
+    }
+
+    public static GameProperty fromOrdinal(int ordinal){
+        return VALUES[ordinal];
     }
 }
