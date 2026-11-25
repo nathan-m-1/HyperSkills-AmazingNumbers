@@ -8,24 +8,23 @@ public class AmazingNumbersGame {
 
     public GameResult amazingNumbers(long number){
         validateNaturalNumber(number);
-        return new GameResult(number, verifyProperties(number));
+        int properties = verifyProperties(number);
+        return new GameResult(number, toGamePropertyMap(properties));
     }
 
     public GameResults amazingNumbersWithRange(long number, int range){
         validateNaturalNumber(number);
 
         int numbersWithProperty = 0;
-        int index = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
         while(numbersWithProperty < range){
-            long currentNumber = number + index;
-            List<GameProperty> properties = getTrueProperties(currentNumber);
-            if(!properties.isEmpty()) {
-                numbersFiltered.put(currentNumber, properties);
+            int properties = verifyProperties(number);
+            if(properties != 0) {
+                numbersFiltered.put(number, toGamePropertyList(properties));
                 numbersWithProperty++;
             }
-            index++;
+            number++;
         }
 
         return new GameResults(numbersFiltered);
@@ -48,10 +47,10 @@ public class AmazingNumbersGame {
         long process = 0;
         System.out.printf("range: %d %n", range);
         while(numbersWithProperty < range){
-            int properties = verifyProperties3(number);
-            boolean hasRequestedProperties = checkRequestedProperties3(properties, propFilter);
+            int properties = verifyProperties(number);
+            boolean hasRequestedProperties = checkRequestedProperties(properties, propFilter);
             if(hasRequestedProperties) {
-                numbersFiltered.put(number, toGamePropertyList2(properties));
+                numbersFiltered.put(number, toGamePropertyList(properties));
                 numbersWithProperty++;
             }
             number++;
@@ -66,32 +65,7 @@ public class AmazingNumbersGame {
         return new GameResults(numbersFiltered);
     }
 
-    private static boolean checkRequestedProperties(List<GameProperty> properties, List<GameProperty> propFilter) {
-        return new HashSet<>(properties).containsAll(propFilter);
-    }
-
-    private static boolean checkRequestedProperties2(int[] indexProp, List<GameProperty> propFilter) {
-
-        if(indexProp.length < propFilter.size()){
-            return false;
-        }
-
-        boolean[] trueProps = new boolean[GameProperty.values().length];
-
-        for (int prop: indexProp){
-            trueProps[prop] = true;
-        }
-
-        for(GameProperty gameProp: propFilter){
-            if(!trueProps[gameProp.ordinal()]){
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static boolean checkRequestedProperties3(int properties, List<GameProperty> propFilter) {
+    private static boolean checkRequestedProperties(int properties, List<GameProperty> propFilter) {
         for(GameProperty gameProp: propFilter){
             if((properties & (1 << gameProp.ordinal())) == 0){
                 return false;
@@ -150,22 +124,6 @@ public class AmazingNumbersGame {
         }
 
         return true;
-    }
-
-    public boolean isGapful2(long number){
-        long tempNumber = number;
-        if(tempNumber < 100){
-            return false;
-        }
-        int lastDigit = (int) (tempNumber % 10);
-        tempNumber /= 10;
-        int firstDigit = 0;
-        while(tempNumber > 0){
-            firstDigit = (int) (tempNumber % 10);
-            tempNumber /= 10;
-        }
-        int divisor = Integer.parseInt(("" + firstDigit) + lastDigit);
-        return (number % divisor) == 0;
     }
 
     public boolean isGapful(long number){
@@ -232,37 +190,7 @@ public class AmazingNumbersGame {
         return true;
     }
 
-    private Map<GameProperty, Boolean> verifyProperties(long number) {
-        Map<GameProperty, Boolean> properties = new LinkedHashMap<>();
-        properties.put(GameProperty.BUZZ, isBuzz(number));
-        properties.put(GameProperty.DUCK, isDuck(number));
-        properties.put(GameProperty.PALINDROMIC, isPalindromic(number));
-        properties.put(GameProperty.GAPFUL, isGapful(number));
-        properties.put(GameProperty.SPY, isSpy(number));
-        properties.put(GameProperty.SQUARE, isSquare(number));
-        properties.put(GameProperty.SUNNY, isSunny(number));
-        properties.put(GameProperty.JUMPING, isJumping(number));
-        properties.put(GameProperty.EVEN, isEven(number));
-        properties.put(GameProperty.ODD, isOdd(number));
-        return properties;
-    }
-
-    private boolean[] verifyProperties2(long number) {
-        boolean[] properties = new boolean[GameProperty.values().length];
-        properties[GameProperty.BUZZ.ordinal()] = isBuzz(number);
-        properties[GameProperty.DUCK.ordinal()] = isDuck(number);
-        properties[GameProperty.PALINDROMIC.ordinal()] = isPalindromic(number);
-        properties[GameProperty.GAPFUL.ordinal()] = isGapful(number);
-        properties[GameProperty.SPY.ordinal()] = isSpy(number);
-        properties[GameProperty.SQUARE.ordinal()] = isSquare(number);
-        properties[GameProperty.SUNNY.ordinal()] = isSunny(number);
-        properties[GameProperty.JUMPING.ordinal()] = isJumping(number);
-        properties[GameProperty.EVEN.ordinal()] = isEven(number);
-        properties[GameProperty.ODD.ordinal()] = isOdd(number);
-        return properties;
-    }
-
-    private int verifyProperties3(long number) {
+    private int verifyProperties(long number) {
 
         int properties = 0;
 
@@ -300,43 +228,7 @@ public class AmazingNumbersGame {
         return properties;
     }
 
-    private List<GameProperty> getTrueProperties(long currentNumber) {
-        return verifyProperties(currentNumber).entrySet().stream()
-                .filter(Map.Entry::getValue)
-                .map(Map.Entry::getKey)
-                .toList();
-    }
-
-    private int[] getTrueProperties2(long number) {
-
-        boolean[] properties = verifyProperties2(number);
-
-        int count = 0;
-        for (boolean property : properties) {
-            if(property) {
-                count++;
-            }
-        }
-
-        int[] trueProps = new int[count];
-        int index = 0;
-
-        for(int i = 0; i < properties.length; i++){
-            if(properties[i]){
-                trueProps[index++] = i;
-            }
-        }
-
-        return trueProps;
-    }
-
-    private List<GameProperty> toGamePropertyList(int[] ordinals){
-        return Arrays.stream(ordinals)
-                .mapToObj(GameProperty::fromOrdinal)
-                .toList();
-    }
-
-    private List<GameProperty> toGamePropertyList2(int properties){
+    private List<GameProperty> toGamePropertyList(int properties){
         List<GameProperty> gameProperties = new ArrayList<>();
 
         for(GameProperty prop: GameProperty.values()){
@@ -345,6 +237,19 @@ public class AmazingNumbersGame {
             }
         }
         return gameProperties;
+    }
+
+    private Map<GameProperty, Boolean>  toGamePropertyMap(int properties){
+        Map<GameProperty, Boolean> propsMap = new HashMap<>();
+
+        for(GameProperty prop: GameProperty.values()){
+            if((properties & (1 << prop.ordinal())) != 0){
+                propsMap.put(prop, true);
+            } else {
+                propsMap.put(prop, false);
+            }
+        }
+        return propsMap;
     }
 
     private void validateNaturalNumber(long number){
