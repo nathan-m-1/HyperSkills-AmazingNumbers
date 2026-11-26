@@ -120,20 +120,17 @@ public class NumberPropertyChecker {
 
     public static boolean isHappy(long number){
 
-        long originalNumber = number;
-        long sum = 0;
-        while(sum != 1){
-            sum = 0;
+        while(number != 1 && number != 4){
+
+            long sum = 0;
             while(number > 0){
                 int digit = (int) (number % 10);
                 sum += digit * digit;
                 number /= 10;
             }
-            if(sum == originalNumber){
-                return false;
-            }
             number = sum;
         }
-        return true;
+
+        return number == 1;
     }
 }

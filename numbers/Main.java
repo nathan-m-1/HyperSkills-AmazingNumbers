@@ -16,9 +16,4 @@ public class Main {
         AmazingNumbersConsole console = new AmazingNumbersConsole(controller);
         console.start();
     }
-
-    public static void main(String[] args) {
-
-        System.out.println(NumberPropertyChecker.isHappy(4));
-    }
 }
