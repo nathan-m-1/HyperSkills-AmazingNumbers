@@ -2,17 +2,12 @@ package numbers.owntest.model;
 
 import numbers.model.*;
 
-import java.time.Duration;
-import java.util.List;
-
 public class AmazingNumbersGameTest {
-
-    private AmazingNumbersGame game;
 
     private static int passed;
     private static int failed;
 
-     public static void main(String[] args) {
+    void main(String[] args) {
 
         System.out.printf("%n************ Running Test ***********%n");
 
@@ -40,7 +35,6 @@ public class AmazingNumbersGameTest {
     }
 
     private void init() {
-        game = new AmazingNumbersGame();
         passed = 0;
         failed = 0;
     }
@@ -57,7 +51,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenNumberIsEven(){
         boolean expected = true;
-        boolean isEven = game.isEven(4);
+        boolean isEven = NumberPropertyChecker.isEven(4);
         if(expected != isEven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, isEven));
         }
@@ -65,7 +59,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenNumberIsOdd(){
         boolean expected = false;
-        boolean isEven = game.isEven(5);
+        boolean isEven = NumberPropertyChecker.isEven(5);
         if(expected != isEven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, isEven));
         }
@@ -73,7 +67,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenNumberIsDivisibleBySeven(){
         boolean expected = true;
-        boolean isDivisibleBySeven = game.isDivisibleBySeven(14);
+        boolean isDivisibleBySeven = NumberPropertyChecker.isDivisibleBySeven(14);
         if(expected != isDivisibleBySeven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, isDivisibleBySeven));
         }
@@ -81,7 +75,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenNumberIsNotDivisibleBySeven(){
         boolean expected = false;
-        boolean isDivisibleBySeven = game.isDivisibleBySeven(20);
+        boolean isDivisibleBySeven = NumberPropertyChecker.isDivisibleBySeven(20);
         if(expected != isDivisibleBySeven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, isDivisibleBySeven));
         }
@@ -89,7 +83,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenNumberEndsWithSeven(){
         boolean expected = true;
-        boolean endsWithSeven = game.endsWithSeven(47);
+        boolean endsWithSeven = NumberPropertyChecker.endsWithSeven(47);
         if(expected != endsWithSeven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, endsWithSeven));
         }
@@ -97,7 +91,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenNumberNotEndsWithSeven(){
         boolean expected = false;
-        boolean endsWithSeven = game.endsWithSeven(50);
+        boolean endsWithSeven = NumberPropertyChecker.endsWithSeven(50);
         if(expected != endsWithSeven){
             throw new AssertionError(String.format("Expected %B, but got %B", expected, endsWithSeven));
         }
@@ -107,7 +101,7 @@ public class AmazingNumbersGameTest {
 
         boolean isDivisibleBySeven = false;
         try {
-            isDivisibleBySeven = game.isDivisibleBySeven(-10);
+            isDivisibleBySeven = NumberPropertyChecker.isDivisibleBySeven(-10);
             throw new AssertionError(String.format("Expected %s but got %B",
                     NotNaturalNumberException.class.getSimpleName(),
                     isDivisibleBySeven
@@ -124,7 +118,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenIsDuckNumber(){
         boolean expected = true;
-        boolean result = game.isDuck(640860);
+        boolean result = NumberPropertyChecker.isDuck(640860);
         if(expected != result) {
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
@@ -132,7 +126,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenIsNotDuckNumber(){
         boolean expected = false;
-        boolean result = game.isDuck(936512);
+        boolean result = NumberPropertyChecker.isDuck(936512);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
@@ -140,7 +134,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenIsPalindromic(){
         boolean expected = true;
-        boolean result = game.isPalindromic(12321);
+        boolean result = NumberPropertyChecker.isPalindromic(12321);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
@@ -148,7 +142,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenIsNotPalindromic(){
         boolean expected = false;
-        boolean result = game.isPalindromic(12345);
+        boolean result = NumberPropertyChecker.isPalindromic(12345);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
@@ -156,7 +150,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnTrueWhenIsGapful(){
         boolean expected = true;
-        boolean result = game.isGapful(7881);
+        boolean result = NumberPropertyChecker.isGapful(7881);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
@@ -164,7 +158,7 @@ public class AmazingNumbersGameTest {
 
     private void shouldReturnFalseWhenIsNotGapful(){
         boolean expected = false;
-        boolean result = game.isGapful(78813);
+        boolean result = NumberPropertyChecker.isGapful(78813);
         if(expected != result){
             throw new AssertionError(String.format("Expected [%B], but got [%B]", expected, result));
         }
