@@ -20,7 +20,7 @@ public class AmazingNumbersConsole {
 
         System.out.printf("%nWelcome to Amazing Numbers!%n");
         showMenu();
-        Params params = new Params(-1L, null, null);
+        Params params = new Params(-1L, null, null, null);
 
         while(params.number() != 0){
 
@@ -66,7 +66,12 @@ public class AmazingNumbersConsole {
 
     private void printResultForRangeAndProperties(Params params) {
         System.out.println();
-        GameResultsDto result = controller.amazingNumbersWithRangeAndProperties(params.number(), params.range(), params.properties()).orElseThrow();
+        GameResultsDto result = controller.amazingNumbersWithRangeAndProperties(
+                params.number(),
+                params.range(),
+                params.propsPresent(),
+                params.propsNotPresent()
+        ).orElseThrow();
         output.printNumberProperties(result);
     }
 

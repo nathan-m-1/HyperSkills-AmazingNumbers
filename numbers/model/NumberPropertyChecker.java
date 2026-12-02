@@ -133,4 +133,8 @@ public class NumberPropertyChecker {
 
         return number == 1;
     }
+
+    public static boolean isSad(long number){
+        return !isHappy(number);
+    }
 }

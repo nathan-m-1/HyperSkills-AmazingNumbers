@@ -6,20 +6,20 @@ import java.util.stream.Collectors;
 
 public class AmazingNumbersGame {
 
-    public GameResult amazingNumbers(long number){
+    public GameResult amazingNumbers(long number) {
         validateNaturalNumber(number);
         int properties = verifyProperties(number);
         return new GameResult(number, toGamePropertyMap(properties));
     }
 
-    public GameResults amazingNumbersWithRange(long number, int range){
+    public GameResults amazingNumbersWithRange(long number, int range) {
         validateNaturalNumber(number);
         int numbersWithProperty = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
-        while(numbersWithProperty < range){
+        while (numbersWithProperty < range) {
             int properties = verifyProperties(number);
-            if(properties != 0) {
+            if (properties != 0) {
                 numbersFiltered.put(number, toGamePropertyList(properties));
                 numbersWithProperty++;
             }
@@ -28,33 +28,33 @@ public class AmazingNumbersGame {
         return new GameResults(numbersFiltered);
     }
 
-    public GameResults amazingNumbersWithRangeAndProperties(long number, int range, List<GameProperty> propFilter){
-        validateNaturalNumber(number);
-        if(GameProperty.areInvalidPairs(propFilter)){
-            String nameProps = propFilter.stream()
-                    .map(Enum::name)
-                    .collect(Collectors.joining(", "));
-            throw new InvalidPropertiesException(nameProps);
+    public GameResults amazingNumbersWithRangeAndProperties(AmazingNumbersRequest request) {
+        validateNaturalNumber(request.number());
+        var invalidProperties = GameProperty.getInvalidPairs(request.propsPresent(), request.propsNotPresent());
+        if (!invalidProperties.isEmpty()) {
+            throw new InvalidPropertiesException(invalidProperties);
         }
 
-        int numbersWithProperty = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
-
-        while(numbersWithProperty < range){
-            int properties = verifyProperties(number);
-            boolean hasRequestedProperties = checkRequestedProperties(properties, propFilter);
-            if(hasRequestedProperties) {
+        long number = request.number();
+        while (numbersFiltered.size() < request.range()) {
+            int properties = verifyProperties(number++);
+            boolean hasRequestedProperties = checkRequestedProperties(properties, request.propsPresent(), request.propsNotPresent());
+            if (hasRequestedProperties) {
                 numbersFiltered.put(number, toGamePropertyList(properties));
-                numbersWithProperty++;
             }
-            number++;
         }
         return new GameResults(numbersFiltered);
     }
 
-    private static boolean checkRequestedProperties(int properties, List<GameProperty> propFilter) {
-        for(GameProperty gameProp: propFilter){
-            if((properties & (1 << gameProp.ordinal())) == 0){
+    private static boolean checkRequestedProperties(int properties, List<GameProperty> propsPresent, List<GameProperty> propsNotPresent) {
+        for (GameProperty gameProp : propsPresent) {
+            if ((properties & (1 << gameProp.ordinal())) == 0) {
+                return false;
+            }
+        }
+        for (GameProperty gameProp : propsNotPresent) {
+            if ((properties & (1 << gameProp.ordinal())) != 0) {
                 return false;
             }
         }
@@ -65,54 +65,59 @@ public class AmazingNumbersGame {
 
         int properties = 0;
 
-        if(NumberPropertyChecker.isBuzz(number)){
-            properties |= 1 << GameProperty.BUZZ.ordinal();
-        }
-        if(NumberPropertyChecker.isDuck(number)){
-            properties |= 1 << GameProperty.DUCK.ordinal();
-        }
-        if(NumberPropertyChecker.isPalindromic(number)){
-            properties |= 1 << GameProperty.PALINDROMIC.ordinal();
-        }
-        if(NumberPropertyChecker.isGapful(number)){
-            properties |= 1 << GameProperty.GAPFUL.ordinal();
-        }
-        if(NumberPropertyChecker.isSpy(number)){
-            properties |= 1 << GameProperty.SPY.ordinal();
-        }
-        if(NumberPropertyChecker.isSquare(number)){
-            properties |= 1 << GameProperty.SQUARE.ordinal();
-        }
-        if(NumberPropertyChecker.isSunny(number)){
-            properties |= 1 << GameProperty.SUNNY.ordinal();
-        }
-        if(NumberPropertyChecker.isJumping(number)){
-            properties |= 1 << GameProperty.JUMPING.ordinal();
-        }
-        if(NumberPropertyChecker.isEven(number)){
+        if (NumberPropertyChecker.isEven(number)) {
             properties |= 1 << GameProperty.EVEN.ordinal();
         }
-        if(NumberPropertyChecker.isOdd(number)){
+        if (NumberPropertyChecker.isOdd(number)) {
             properties |= 1 << GameProperty.ODD.ordinal();
         }
-
+        if (NumberPropertyChecker.isBuzz(number)) {
+            properties |= 1 << GameProperty.BUZZ.ordinal();
+        }
+        if (NumberPropertyChecker.isDuck(number)) {
+            properties |= 1 << GameProperty.DUCK.ordinal();
+        }
+        if (NumberPropertyChecker.isPalindromic(number)) {
+            properties |= 1 << GameProperty.PALINDROMIC.ordinal();
+        }
+        if (NumberPropertyChecker.isGapful(number)) {
+            properties |= 1 << GameProperty.GAPFUL.ordinal();
+        }
+        if (NumberPropertyChecker.isSpy(number)) {
+            properties |= 1 << GameProperty.SPY.ordinal();
+        }
+        if (NumberPropertyChecker.isSquare(number)) {
+            properties |= 1 << GameProperty.SQUARE.ordinal();
+        }
+        if (NumberPropertyChecker.isSunny(number)) {
+            properties |= 1 << GameProperty.SUNNY.ordinal();
+        }
+        if (NumberPropertyChecker.isJumping(number)) {
+            properties |= 1 << GameProperty.JUMPING.ordinal();
+        }
+        if (NumberPropertyChecker.isHappy(number)) {
+            properties |= 1 << GameProperty.HAPPY.ordinal();
+        }
+        if (NumberPropertyChecker.isSad(number)) {
+            properties |= 1 << GameProperty.SAD.ordinal();
+        }
         return properties;
     }
 
-    private List<GameProperty> toGamePropertyList(int properties){
+    private List<GameProperty> toGamePropertyList(int properties) {
         List<GameProperty> gameProperties = new ArrayList<>();
-        for(GameProperty prop: GameProperty.values()){
-            if((properties & (1 << prop.ordinal())) != 0){
+        for (GameProperty prop : GameProperty.values()) {
+            if ((properties & (1 << prop.ordinal())) != 0) {
                 gameProperties.add(prop);
             }
         }
         return gameProperties;
     }
 
-    private Map<GameProperty, Boolean>  toGamePropertyMap(int properties){
+    private Map<GameProperty, Boolean> toGamePropertyMap(int properties) {
         Map<GameProperty, Boolean> propsMap = new HashMap<>();
-        for(GameProperty prop: GameProperty.values()){
-            if((properties & (1 << prop.ordinal())) != 0){
+        for (GameProperty prop : GameProperty.values()) {
+            if ((properties & (1 << prop.ordinal())) != 0) {
                 propsMap.put(prop, true);
             } else {
                 propsMap.put(prop, false);
@@ -121,8 +126,8 @@ public class AmazingNumbersGame {
         return propsMap;
     }
 
-    private void validateNaturalNumber(long number){
-        if(number <= 0){
+    private void validateNaturalNumber(long number) {
+        if (number <= 0) {
             throw new NotNaturalNumberException();
         }
     }

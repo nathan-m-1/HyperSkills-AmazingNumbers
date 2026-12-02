@@ -1,6 +1,7 @@
 package numbers.controller;
 
 import numbers.application.AmazingNumbersService;
+import numbers.model.AmazingNumbersRequest;
 import numbers.model.GameProperty;
 import numbers.model.InvalidPropertiesException;
 import numbers.model.NotNaturalNumberException;
@@ -24,11 +25,17 @@ public class AmazingNumbersController {
         return execute(() -> GameResultsDto.fromDomain(service.amazingNumbersWithRange(number, range)));
     }
 
-    public Result<GameResultsDto> amazingNumbersWithRangeAndProperties(long number, int range, List<Property> properties){
-        List<GameProperty> gameProperties = properties.stream()
+    public Result<GameResultsDto> amazingNumbersWithRangeAndProperties(long number, int range, List<Property> propsPresent, List<Property> propsNotPresent){
+        List<GameProperty> gamePropsPresent = getGameProps(propsPresent);
+        List<GameProperty> gamePropsNotPresent = getGameProps(propsNotPresent);
+        var request = new AmazingNumbersRequest(number, range, gamePropsPresent, gamePropsNotPresent);
+        return execute(() -> GameResultsDto.fromDomain(service.amazingNumbersWithRangeAndProperties(request)));
+    }
+
+    private List<GameProperty> getGameProps(List<Property> props) {
+        return props.stream()
                 .map(prop -> GameProperty.valueOf(prop.name()))
                 .toList();
-        return execute(() -> GameResultsDto.fromDomain(service.amazingNumbersWithRangeAndProperties(number, range, gameProperties)));
     }
 
     private <T> Result<T> execute(Supplier<T> action){

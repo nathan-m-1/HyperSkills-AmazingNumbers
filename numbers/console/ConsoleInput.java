@@ -18,16 +18,21 @@ public class ConsoleInput {
         String input = scanner.nextLine().trim();
 
         if(input.isEmpty()){
-            return new Params(-1L, null, null);
+            return new Params(-1L, null, null, null);
         }
 
         String[] data = input.split("\\s+");
 
         Long number = readNumber(data);
         Integer range = readRange(data);
-        List<Property> properties  = readProperties(data);
 
-        return new Params(number, range, properties);
+        List<String> wrongProps = new ArrayList<>();
+        List<Property> presentProps = readPresentProperties(data, wrongProps);
+        List<Property> notPresentProps = readNotPresentProperties(data, wrongProps);
+
+        checkWrongProps(wrongProps);
+
+        return new Params(number, range, presentProps, notPresentProps);
     }
 
     private Long readNumber(String[] data) {
@@ -66,31 +71,43 @@ public class ConsoleInput {
         return range;
     }
 
-    private List<Property> readProperties(String[] data) {
+    private List<Property> readPresentProperties(String[] data, List<String> wrongProps ) {
+        return readProperties(data, wrongProps, false);
+    }
+
+    private List<Property> readNotPresentProperties(String[] data, List<String> wrongProps ) {
+        return readProperties(data, wrongProps, true);
+    }
+
+    private List<Property> readProperties(String[] data, List<String> wrongProps, boolean processNotPresentProps) {
 
         if(data.length < 3){
             return null;
         }
 
-        List<Property> properties = new ArrayList<>();
-        List<String> wrongProperties = new ArrayList<>();
+        List<Property> props = new ArrayList<>();
 
         for(int i = 2; i < data.length; i++){
+            if(data[i].startsWith("-") != processNotPresentProps){
+                continue;
+            }
             Property prop = parseProperty(data, i);
             if (prop != null){
-                properties.add(prop);
+                props.add(prop);
             } else {
-                wrongProperties.add(data[i]);
+                wrongProps.add(data[i]);
             }
         }
 
+        return props;
+    }
+
+    private static void checkWrongProps(List<String> wrongProperties) {
         if(!wrongProperties.isEmpty()){
             throw new IllegalArgumentException(
                     String.format("The property [%S] is wrong.%nAvailable properties: [%S]",
                             String.join(", ", wrongProperties), Property.getValues()));
         }
-
-        return properties;
     }
 
     private static Property parseProperty(String[] data, int index) {

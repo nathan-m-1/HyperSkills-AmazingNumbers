@@ -1,9 +1,6 @@
 package numbers.application;
 
-import numbers.model.AmazingNumbersGame;
-import numbers.model.GameProperty;
-import numbers.model.GameResult;
-import numbers.model.GameResults;
+import numbers.model.*;
 
 import java.util.List;
 
@@ -23,7 +20,7 @@ public class AmazingNumbersService {
         return game.amazingNumbersWithRange(number, range);
     }
 
-    public GameResults amazingNumbersWithRangeAndProperties(long number, int range,  List<GameProperty> propFilter){
-        return game.amazingNumbersWithRangeAndProperties(number, range, propFilter);
+    public GameResults amazingNumbersWithRangeAndProperties(AmazingNumbersRequest request){
+        return game.amazingNumbersWithRangeAndProperties(request);
     }
 }

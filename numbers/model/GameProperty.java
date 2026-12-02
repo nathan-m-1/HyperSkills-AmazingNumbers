@@ -1,32 +1,43 @@
 package numbers.model;
 
-import java.util.Arrays;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.*;
 
 public enum GameProperty {
-    BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, SQUARE, SUNNY, JUMPING, EVEN, ODD;
+    EVEN, ODD, BUZZ, DUCK, PALINDROMIC, GAPFUL, SPY, SQUARE, SUNNY, JUMPING, HAPPY, SAD;
 
     private static final GameProperty[] VALUES = values();
 
     private static final Set<Set<GameProperty>> INVALID_PAIRS = Set.of(
             EnumSet.of(EVEN, ODD),
             EnumSet.of(DUCK, SPY),
-            EnumSet.of(SUNNY, SQUARE)
+            EnumSet.of(SUNNY, SQUARE),
+            EnumSet.of(SAD, HAPPY)
     );
 
-    public static boolean areInvalidPairs(List<GameProperty> props){
+    public static Map<InvalidPropertyType, List<Set<GameProperty>>>  getInvalidPairs(List<GameProperty> propsPresent, List<GameProperty> propsNotPresent){
 
-        if(props.isEmpty()){
-            return false;
+        if(propsPresent.isEmpty() && propsNotPresent.isEmpty()){
+            return new HashMap<>();
         }
 
-        Set<GameProperty> propertySet = EnumSet.copyOf(props);
+        Set<GameProperty> propsPresentSet = EnumSet.copyOf(propsPresent);
+        Set<GameProperty> propsNotPresentSet = EnumSet.copyOf(propsNotPresent);
 
-        return INVALID_PAIRS.stream()
-                .anyMatch(propertySet::containsAll);
+        List<Set<GameProperty>> propsPresentInvalid = INVALID_PAIRS.stream().filter(propsPresent::containsAll).toList();
+        List<Set<GameProperty>> propsNotPresentInvalid = INVALID_PAIRS.stream().filter(propsPresent::containsAll).toList();
+        List<Set<GameProperty>> oppositeProps = new ArrayList<>();
+
+        for (GameProperty property : propsPresentSet) {
+            if (propsNotPresentSet.contains(property)) {
+                oppositeProps.add(EnumSet.of(property));
+            }
+        }
+
+        return Map.of(
+            InvalidPropertyType.PROPS_PRESENT_INVALID, propsPresentInvalid,
+            InvalidPropertyType.PROPS_NOT_PRESENT_INVALID, propsNotPresentInvalid,
+            InvalidPropertyType.OPPOSITE_PROPS, oppositeProps
+        );
     }
 
     public static GameProperty fromOrdinal(int ordinal){
