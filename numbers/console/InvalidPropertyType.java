@@ -1,4 +1,4 @@
-package numbers.model;
+package numbers.console;
 
 public enum InvalidPropertyType {
     PROPS_PRESENT_INVALID,

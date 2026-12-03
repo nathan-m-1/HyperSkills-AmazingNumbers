@@ -1,8 +1,9 @@
 package numbers.application;
 
 import numbers.model.*;
-
-import java.util.List;
+import numbers.model.request.NumbersRequest;
+import numbers.model.response.NumberResponse;
+import numbers.model.response.NumbersResponse;
 
 public class AmazingNumbersService {
 
@@ -12,15 +13,15 @@ public class AmazingNumbersService {
         this.game = game;
     }
 
-    public GameResult amazingNumbers(long number){
+    public NumberResponse amazingNumbers(long number){
         return game.amazingNumbers(number);
     }
 
-    public GameResults amazingNumbersWithRange(long number, int range){
+    public NumbersResponse amazingNumbersWithRange(long number, int range){
         return game.amazingNumbersWithRange(number, range);
     }
 
-    public GameResults amazingNumbersWithRangeAndProperties(AmazingNumbersRequest request){
+    public NumbersResponse amazingNumbersWithRangeAndProperties(NumbersRequest request){
         return game.amazingNumbersWithRangeAndProperties(request);
     }
 }

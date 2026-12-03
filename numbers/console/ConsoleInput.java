@@ -88,12 +88,15 @@ public class ConsoleInput {
         List<Property> props = new ArrayList<>();
 
         for(int i = 2; i < data.length; i++){
-            if(data[i].startsWith("-") != processNotPresentProps){
+            boolean hasHyphen = data[i].startsWith("-");
+            if(hasHyphen != processNotPresentProps){
                 continue;
             }
-            Property prop = parseProperty(data, i);
-            if (prop != null){
-                props.add(prop);
+
+            String prop = hasHyphen ? data[i].substring(1) : data[i];
+            Property property = parseProperty(prop);
+            if (property != null){
+                props.add(property);
             } else {
                 wrongProps.add(data[i]);
             }
@@ -110,9 +113,9 @@ public class ConsoleInput {
         }
     }
 
-    private static Property parseProperty(String[] data, int index) {
+    private static Property parseProperty(String data) {
         try {
-            return Property.valueOf(data[index].toUpperCase());
+            return Property.valueOf(data.toUpperCase());
         } catch (IllegalArgumentException e) {
             return null;
         }

@@ -1,4 +1,4 @@
-package numbers.model;
+package numbers.model.exception;
 
 public class NotNaturalNumberException extends RuntimeException {
 

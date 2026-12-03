@@ -1,18 +1,23 @@
 package numbers.model;
 
-import java.time.Duration;
+import numbers.model.enums.GameProperty;
+import numbers.model.exception.InvalidPropertiesException;
+import numbers.model.exception.NotNaturalNumberException;
+import numbers.model.request.NumbersRequest;
+import numbers.model.response.NumberResponse;
+import numbers.model.response.NumbersResponse;
+
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class AmazingNumbersGame {
 
-    public GameResult amazingNumbers(long number) {
+    public NumberResponse amazingNumbers(long number) {
         validateNaturalNumber(number);
         int properties = verifyProperties(number);
-        return new GameResult(number, toGamePropertyMap(properties));
+        return new NumberResponse(number, toGamePropertyMap(properties));
     }
 
-    public GameResults amazingNumbersWithRange(long number, int range) {
+    public NumbersResponse amazingNumbersWithRange(long number, int range) {
         validateNaturalNumber(number);
         int numbersWithProperty = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
@@ -25,10 +30,10 @@ public class AmazingNumbersGame {
             }
             number++;
         }
-        return new GameResults(numbersFiltered);
+        return new NumbersResponse(numbersFiltered);
     }
 
-    public GameResults amazingNumbersWithRangeAndProperties(AmazingNumbersRequest request) {
+    public NumbersResponse amazingNumbersWithRangeAndProperties(NumbersRequest request) {
         validateNaturalNumber(request.number());
         var invalidProperties = GameProperty.getInvalidPairs(request.propsPresent(), request.propsNotPresent());
         if (!invalidProperties.isEmpty()) {
@@ -38,13 +43,14 @@ public class AmazingNumbersGame {
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
         long number = request.number();
         while (numbersFiltered.size() < request.range()) {
-            int properties = verifyProperties(number++);
+            int properties = verifyProperties(number);
             boolean hasRequestedProperties = checkRequestedProperties(properties, request.propsPresent(), request.propsNotPresent());
             if (hasRequestedProperties) {
                 numbersFiltered.put(number, toGamePropertyList(properties));
             }
+            number++;
         }
-        return new GameResults(numbersFiltered);
+        return new NumbersResponse(numbersFiltered);
     }
 
     private static boolean checkRequestedProperties(int properties, List<GameProperty> propsPresent, List<GameProperty> propsNotPresent) {

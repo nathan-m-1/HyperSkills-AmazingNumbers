@@ -18,9 +18,9 @@ public final class Result<T> {
         return new Result<>(Objects.requireNonNull(value), null, null);
     }
 
-    public static <T> Result<T> fail(ErrorCode errorCode, String errorMessage) {
+    public static <T> Result<T> fail(ErrorCode errorCode, String errorMessage, T value) {
         return new Result<>(
-                null,
+                value,
                 Objects.requireNonNull(errorCode),
                 Objects.requireNonNull(errorMessage)
         );

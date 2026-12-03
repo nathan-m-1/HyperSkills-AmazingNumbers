@@ -1,7 +1,7 @@
 package numbers.console;
 
 import numbers.controller.AmazingNumbersController;
-import numbers.controller.GameResultDto;
+import numbers.controller.NumberResponseDto;
 import numbers.controller.GameResultsDto;
 
 public class AmazingNumbersConsole {
@@ -54,7 +54,7 @@ public class AmazingNumbersConsole {
     }
 
     private void printResultForOneNumber(Params params) {
-        GameResultDto result = controller.amazingNumbers(params.number()).orElseThrow();
+        NumberResponseDto result = controller.amazingNumbers(params.number()).orElseThrow();
         output.printTrueProperties(params.number(), result.properties());
     }
 

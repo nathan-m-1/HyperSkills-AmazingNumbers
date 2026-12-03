@@ -1,6 +1,5 @@
 package numbers.console;
 
-import numbers.controller.GameResultDto;
 import numbers.controller.GameResultsDto;
 import numbers.controller.Property;
 
@@ -18,6 +17,7 @@ public class ConsoleOutput {
         System.out.printf("\t* the first parameter represents a starting number;%n");
         System.out.printf("\t* the second parameter shows how many consecutive numbers are to be processed;%n");
         System.out.printf("- two natural numbers and properties to search for;%n");
+        System.out.printf("- a property preceded by minus must not be present in numbers;%n");
         System.out.printf("- separate the parameters with one space;%n");
         System.out.printf("- enter 0 to exit.%n");
     }
