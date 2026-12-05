@@ -6,5 +6,9 @@ import numbers.model.enums.GameProperty;
 import java.util.List;
 import java.util.Map;
 
-public record NumbersResponse(Map<Long, List<GameProperty>> numbers) {
+public sealed interface NumbersResponse
+        permits NumbersResponse.Completed,
+                GameError {
+
+    record Completed(Map<Long, List<GameProperty>> numbers) implements NumbersResponse{}
 }

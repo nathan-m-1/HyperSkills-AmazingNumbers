@@ -1,11 +1,12 @@
 package numbers.controller;
 
 import numbers.application.AmazingNumbersService;
-import numbers.model.GameRequest;
 import numbers.model.enums.GameProperty;
 import numbers.model.exception.InvalidPropertiesException;
 import numbers.model.exception.NotNaturalNumberException;
 import numbers.model.request.NumbersRequest;
+import numbers.model.response.GameError;
+import numbers.model.response.NumberResponse;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -18,22 +19,35 @@ public class AmazingNumbersController {
         this.service = service;
     }
 
-    public Result<NumberResponseDto> amazingNumbers(long number){
-        return execute(() -> NumberResponseDto.fromDomain(service.amazingNumbers(number)));
+    public Result<NumberResponseDto, NotNaturalNumberDto> amazingNumbers(long number){
+        NumberResponse response = service.amazingNumbers(number);
+        return switch (response) {
+            case NumberResponse.Completed ok -> Result.ok(NumberResponseDto.fromDomain(ok));
+            case GameError e -> Result.fail();
+        };
     }
 
-    public Result<GameResultsDto> amazingNumbersWithRange(long number, int range){
-        return execute(() -> GameResultsDto.fromDomain(service.amazingNumbersWithRange(number, range)));
+    public Result<NumbersResponseDto> amazingNumbersWithRange(long number, int range){
+        GameResponse.NumbersCompleted res = (GameResponse.NumbersCompleted) service.amazingNumbersWithRange(number, range);
+        return execute(() -> NumbersResponseDto.fromDomain(res.response()));
     }
 
-    public Result<GameResultsDto> amazingNumbersWithRangeAndProperties(long number, int range, List<Property> propsPresent, List<Property> propsNotPresent){
+    public Result<NumbersResponseDto> amazingNumbersWithRangeAndProperties(long number, int range, List<Property> propsPresent, List<Property> propsNotPresent){
         List<GameProperty> gamePropsPresent = getGameProps(propsPresent);
         List<GameProperty> gamePropsNotPresent = getGameProps(propsNotPresent);
         var request = new NumbersRequest(number, range, gamePropsPresent, gamePropsNotPresent);
-        return execute(() -> GameResultsDto.fromDomain(service.amazingNumbersWithRangeAndProperties(request)));
+        return execute(() -> NumbersResponseDto.fromDomain(service.amazingNumbersWithRangeAndProperties(request)));
     }
 
-    private <T> Result<T> execute(Supplier<T> action){
+    private Result<NumbersResponseDto, InvalidPropertiesDto> traslate(GameResponse response){
+
+            return switch (response) {
+                case GameResponse.NumberCompleted res -> Result.ok(res.response());
+            };
+
+    }
+
+    private <T> Result<T> execute2(Supplier<T> action){
         try{
             return Result.ok(action.get());
         } catch(NotNaturalNumberException e){

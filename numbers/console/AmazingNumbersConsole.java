@@ -2,7 +2,6 @@ package numbers.console;
 
 import numbers.controller.AmazingNumbersController;
 import numbers.controller.NumberResponseDto;
-import numbers.controller.GameResultsDto;
 
 public class AmazingNumbersConsole {
 

@@ -2,8 +2,8 @@ package numbers.model;
 
 import numbers.model.enums.GameProperty;
 import numbers.model.exception.InvalidPropertiesException;
-import numbers.model.exception.NotNaturalNumberException;
 import numbers.model.request.NumbersRequest;
+import numbers.model.response.GameError;
 import numbers.model.response.NumberResponse;
 import numbers.model.response.NumbersResponse;
 
@@ -12,13 +12,19 @@ import java.util.*;
 public class AmazingNumbersGame {
 
     public NumberResponse amazingNumbers(long number) {
-        validateNaturalNumber(number);
+        Optional<GameError> error = validateNaturalNumber(number);
+        if(error.isPresent()){
+            return error.get();
+        }
         int properties = verifyProperties(number);
-        return new NumberResponse(number, toGamePropertyMap(properties));
+        return new NumberResponse.Completed(number, toGamePropertyMap(properties));
     }
 
     public NumbersResponse amazingNumbersWithRange(long number, int range) {
-        validateNaturalNumber(number);
+        Optional<GameError> error = validateNaturalNumber(number);
+        if(error.isPresent()){
+            return error.get();
+        }
         int numbersWithProperty = 0;
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();
 
@@ -30,11 +36,14 @@ public class AmazingNumbersGame {
             }
             number++;
         }
-        return new NumbersResponse(numbersFiltered);
+        return new NumbersResponse.Completed(numbersFiltered);
     }
 
     public NumbersResponse amazingNumbersWithRangeAndProperties(NumbersRequest request) {
-        validateNaturalNumber(request.number());
+        Optional<GameError> error = validateNaturalNumber(request.number());
+        if(error.isPresent()){
+            return error.get();
+        }
         var invalidProperties = GameProperty.getInvalidPairs(request.propsPresent(), request.propsNotPresent());
         if (!invalidProperties.isEmpty()) {
             throw new InvalidPropertiesException(invalidProperties);
@@ -50,7 +59,7 @@ public class AmazingNumbersGame {
             }
             number++;
         }
-        return new NumbersResponse(numbersFiltered);
+        return new NumbersResponse.Completed(numbersFiltered);
     }
 
     private static boolean checkRequestedProperties(int properties, List<GameProperty> propsPresent, List<GameProperty> propsNotPresent) {
@@ -132,9 +141,10 @@ public class AmazingNumbersGame {
         return propsMap;
     }
 
-    private void validateNaturalNumber(long number) {
+    private Optional<GameError> validateNaturalNumber(long number) {
         if (number <= 0) {
-            throw new NotNaturalNumberException();
+            return Optional.of(new GameError.NotNaturalNumber(number));
         }
+        return Optional.empty();
     }
 }
