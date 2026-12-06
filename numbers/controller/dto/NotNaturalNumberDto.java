@@ -1,4 +1,4 @@
-package numbers.controller;
+package numbers.controller.dto;
 
 import numbers.model.response.GameError;
 

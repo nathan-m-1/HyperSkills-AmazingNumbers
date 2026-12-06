@@ -1,6 +1,8 @@
 package numbers.controller;
 
 import numbers.application.AmazingNumbersService;
+import numbers.controller.dto.NotNaturalNumberDto;
+import numbers.controller.dto.NumberResponseDto;
 import numbers.model.enums.GameProperty;
 import numbers.model.exception.InvalidPropertiesException;
 import numbers.model.exception.NotNaturalNumberException;

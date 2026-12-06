@@ -1,5 +1,7 @@
-package numbers.controller;
+package numbers.controller.dto;
 
+import numbers.controller.InvalidPropertyType;
+import numbers.controller.Property;
 import numbers.model.response.GameError;
 
 import java.util.LinkedHashMap;
