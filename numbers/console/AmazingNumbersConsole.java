@@ -55,7 +55,8 @@ public class AmazingNumbersConsole {
                 }
 
             } catch(Exception e) {
-                e.printStackTrace();
+                System.out.println();
+                System.out.println(e.getMessage());
             }
 
         }

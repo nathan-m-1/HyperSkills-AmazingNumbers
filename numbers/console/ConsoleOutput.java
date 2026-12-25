@@ -34,6 +34,8 @@ public class ConsoleOutput {
                     square: %s
                     sunny: %s
                     jumping: %s
+                    happy: %s
+                    sad: %s
                     even: %s
                     odd: %s""",
                 number,
@@ -45,6 +47,8 @@ public class ConsoleOutput {
                 props.get(Property.SQUARE),
                 props.get(Property.SUNNY),
                 props.get(Property.JUMPING),
+                props.get(Property.HAPPY),
+                props.get(Property.SAD),
                 props.get(Property.EVEN),
                 props.get(Property.ODD)
         );
