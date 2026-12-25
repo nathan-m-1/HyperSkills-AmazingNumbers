@@ -1,7 +1,6 @@
 package numbers.model;
 
 import numbers.model.enums.GameProperty;
-import numbers.model.exception.InvalidPropertiesException;
 import numbers.model.request.NumbersRequest;
 import numbers.model.response.GameError;
 import numbers.model.response.NumberResponse;
@@ -45,8 +44,8 @@ public class AmazingNumbersGame {
             return error.get();
         }
         var invalidProperties = GameProperty.getInvalidPairs(request.propsPresent(), request.propsNotPresent());
-        if (!invalidProperties.isEmpty()) {
-            throw new InvalidPropertiesException(invalidProperties);
+        if (invalidProperties.isPresent()) {
+            return new GameError.InvalidProperties(invalidProperties.get());
         }
 
         Map<Long, List<GameProperty>> numbersFiltered = new LinkedHashMap<>();

@@ -1,7 +1,6 @@
 package numbers.controller.dto;
 
 import numbers.controller.Property;
-import numbers.model.response.NumberProperties;
 import numbers.model.response.NumberResponse;
 
 import java.util.LinkedHashMap;

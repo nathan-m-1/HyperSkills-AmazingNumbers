@@ -3,7 +3,7 @@ package numbers.controller;
 public enum ErrorCode {
 
     NOT_NATURAL_NUMBER("The first parameter should be a natural number or zero."),
-    NOT_VALID_PROPERTIES("The request contains mutually exclusive properties: [%S] %n There are no numbers with these properties."),
+    INVALID_PROPERTIES("The request contains mutually exclusive properties: %S %n There are no numbers with these properties."),
     INTERNAL_ERROR("An unexpected error occurred");
 
     private final String message;

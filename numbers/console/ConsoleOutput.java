@@ -1,7 +1,7 @@
 package numbers.console;
 
-import numbers.controller.GameResultsDto;
 import numbers.controller.Property;
+import numbers.controller.dto.NumbersResponseDto;
 
 import java.util.List;
 import java.util.Locale;
@@ -51,8 +51,8 @@ public class ConsoleOutput {
         System.out.println(properties);
     }
 
-    public void printNumberProperties(GameResultsDto result ){
-        for(Map.Entry<Long, List<Property>> entry: result.numbers().entrySet()){
+    public void printNumberProperties(NumbersResponseDto dto ){
+        for(Map.Entry<Long, List<Property>> entry: dto.numbers().entrySet()){
             String properties = entry.getValue().stream()
                     .map(Property::name)
                     .map(String::toLowerCase)
